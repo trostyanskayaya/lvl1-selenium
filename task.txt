@@ -1,0 +1,13 @@
+1.//*[@id='Добро_пожаловать_в_Википедию,']
+2.//*[@id='coll-download-as-rl']//a
+3.//*[@id='main-tfa']//figure//img
+4.//*[@id='mwHA']
+5.//*[contains(@for, 'wpName1')]
+6.//*[@id='wpName1']
+7.//*[contains(@for, 'wpPassword1')]
+8.//*[@id='wpPassword1']
+9.//*[@id='wpRemember']
+10.//*[@id='wpLoginAttempt']
+11.//*[contains(@class, 'mw-userlogin-help')]//a
+12.//*[contains(@class, 'mw-form-related-link-container')]//a[contains(@class, 'mw-authentication-popup-link')]
+13.//*[@id='mw-createaccount-join']
