@@ -1,25 +1,44 @@
-# Maven
+# === Артефакты сборки и зависимости (Build & Dependencies) ===
 target/
+build/
+bin/
+obj/
+node_modules/
+venv/
 
+# === IDE и редакторы кода (IDE & Editors) ===
 # IntelliJ IDEA
 .idea/
 *.iml
 *.iws
 *.ipr
 out/
+# VS Code / Visual Studio (добавлено для полноты требований)
+.vscode/
+.vs/
+*.suo
+*.user
 
-# Compiled files
+# === Скомпилированные файлы и архивы (Compiled & Packages) ===
 *.class
-
-# Logs
-*.log
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Package files
 *.jar
 *.war
 *.zip
 *.tar.gz
+
+# === Логи, скриншоты и временные файлы (Logs, Screenshots, Temp) ===
+*.log
+screenshots/
+reports/
+tmp/
+temp/
+
+# === Конфигурации окружения и секреты (Environment & Secrets) ===
+.env
+.env.local
+*.properties
+!pom.xml # Разрешаем pom.xml, если он вдруг попадает под маску
+
+# === Файлы ОС (OS Files) ===
+.DS_Store
+Thumbs.db
