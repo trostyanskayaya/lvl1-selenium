@@ -1,0 +1,5 @@
+{
+  "testCase1": {
+    "expectedCurrentPlayersLessThanOnline": true
+  }
+}
