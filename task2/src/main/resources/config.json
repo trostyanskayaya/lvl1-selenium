@@ -1,5 +1,6 @@
 {
   "baseUrl": "https://store.steampowered.com",
   "browser": "chrome",
-  "timeout": 10
+  "timeout": 10,
+  "language": "en"
 }
