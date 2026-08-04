@@ -10,6 +10,9 @@ public abstract class BasePage {
         this.driver = driver;
     }
 
+    protected BasePage() {
+    }
+
     protected void click(By locator) {
         driver.findElement(locator).click();
     }
