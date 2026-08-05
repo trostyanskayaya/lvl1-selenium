@@ -1,14 +1,31 @@
 package pages;
 
+import models.GameData;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public class TopSellersPage extends BasePage {
-    private static final By STEAMOS_LINUX_CHECKBOX = By.xpath("");
-    private static final By COOPERATIVE_LAN_CHECKBOX = By.xpath("");
-    private static final By ACTION_GAME = By.xpath("");
+    private static final By STEAMOS_LINUX_CHECKBOX = By.xpath("//*[@data-loc='SteamOS + Linux']//span[@class='tab_filter_control_checkbox']");
+    private static final By COOPERATIVE_LAN_CHECKBOX = By.xpath("//*[@data-loc='LAN Co-op']//span[@class='tab_filter_control_checkbox']");
+    private static final By ACTION_GAME = By.xpath("//*[@data-loc='Action']//span[@class='tab_filter_control_checkbox']");
 
     private static final By TOP_SELLERS_MORE = By.xpath("//*[@data-searchid='default']//span[text()='Top Sellers']");
+    private static final By NUMBER_OF_PLAYERS = By.xpath("//*[text()='Narrow by number of players']");
+    private static final By CHECK_NUMBERS_OF_PLAYERS = By.xpath("//*[text()='Narrow by number of players']/parent::div/following-sibling::div");
+
+    private static final By TOP_SELLERS_DISPLAYED = By.xpath("//*[@class='pageheader full' and contains(text(),'Top Sellers')]");
+    private static final By FIRST_GAME = By.cssSelector(".search_result_row");
+    private static final By NAME_LOCATOR = By.cssSelector(".title");
+    private static final By DATE_LOCATOR = By.cssSelector(".search_released");
+    private static final By PRICE_LOCATOR = By.cssSelector(".search_price");
 
     public TopSellersPage(WebDriver driver) {
         super(driver);
@@ -16,9 +33,72 @@ public class TopSellersPage extends BasePage {
 
     public void clickSeeMore() {
         scrollToElement(TOP_SELLERS_MORE);
-        waitExplicit(TOP_SELLERS_MORE, 5);
+        waitExplicit(TOP_SELLERS_MORE);
         click(TOP_SELLERS_MORE);
     }
 
+    public boolean isTopSellersDisplayed() {
+        return isDisplayed(TOP_SELLERS_DISPLAYED);
+    }
+
+    public void selectSteamOsLinuxCheckbox() {
+        scrollToElement(STEAMOS_LINUX_CHECKBOX);
+        waitExplicit(STEAMOS_LINUX_CHECKBOX);
+        click(STEAMOS_LINUX_CHECKBOX);
+    }
+
+    /*public void openNumberOfPlayers() {
+        scrollDown();
+        scrollDown();
+        waitExplicit(CHECK_NUMBERS_OF_PLAYERS, 15);
+        WebElement element = driver.findElement(CHECK_NUMBERS_OF_PLAYERS);
+
+        String style = element.getCssValue("style");
+        if (style.contains("display: none;")) {
+            click(CHECK_NUMBERS_OF_PLAYERS);
+        }
+    }*/
+    public void clickNumbersOfPlayers() {
+        scrollToElement(NUMBER_OF_PLAYERS);
+        waitExplicit(NUMBER_OF_PLAYERS);
+        click(NUMBER_OF_PLAYERS);
+    }
+    public void selectLanCoopCheckbox() {
+        scrollToElement(COOPERATIVE_LAN_CHECKBOX);
+        waitExplicit(COOPERATIVE_LAN_CHECKBOX);
+        click(COOPERATIVE_LAN_CHECKBOX);
+    }
+
+    public void selectActionCheckbox() {
+        scrollToElement(ACTION_GAME);
+        waitExplicit(ACTION_GAME);
+        click(ACTION_GAME);
+    }
+
+    public GameData getFirstGame() {
+        waitExplicit(FIRST_GAME);
+        WebElement element = driver.findElement(FIRST_GAME);
+        String name = element.findElement(NAME_LOCATOR).getText().trim();
+
+        String stringDate = element.findElement(DATE_LOCATOR).getText().trim();
+        LocalDate releaseDate = LocalDate.parse(stringDate, DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH));
+
+        double price = 0.0;
+        String stringPrice = element.findElement(PRICE_LOCATOR).getText().trim().replace("$", "");
+        if (!stringPrice.equals("Free")) {
+            price = Double.parseDouble(stringPrice.replace("$", ""));
+        }
+        price = Double.parseDouble(stringPrice);
+
+        return new GameData(name, releaseDate, price);
+    }
+
+    public FirstGamePage clickFirstGamePage() {
+        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
+        WebElement firstGame = wait.until(ExpectedConditions.elementToBeClickable(FIRST_GAME));
+        firstGame.click();
+        return new FirstGamePage(driver);
+    }
 
 }
