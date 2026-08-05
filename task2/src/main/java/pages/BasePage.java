@@ -1,5 +1,6 @@
 package pages;
 
+import models.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -11,6 +12,7 @@ import java.time.Duration;
 
 public abstract class BasePage {
      protected WebDriver driver;
+     protected int timeout = 10;
 
     public BasePage(WebDriver driver) {
         this.driver = driver;
@@ -44,8 +46,8 @@ public abstract class BasePage {
         js.executeScript("arguments[0].scrollIntoView({block: 'center'});", driver.findElement(locator));
     }
 
-    protected void waitExplicit(By locator, int seconds) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(seconds));
+    protected void waitExplicit(By locator) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
         wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
     protected void scrollDown() {

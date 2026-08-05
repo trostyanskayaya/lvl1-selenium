@@ -22,7 +22,7 @@ public class HomePage extends BasePage {
 
     public TopSellersPage navigateTopSellers() {
         scrollToElement(TOP_SELLERS_LINK);
-        waitExplicit(TOP_SELLERS_LINK,10);
+        waitExplicit(TOP_SELLERS_LINK);
         click(TOP_SELLERS_LINK);
         return new TopSellersPage(driver);
     }
