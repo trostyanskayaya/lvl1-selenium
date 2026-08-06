@@ -16,9 +16,9 @@ public class FirstGamePage extends BasePage {
         super(driver);
     }
 
-    public void firstGamePageDisplayed() {
+    public boolean firstGamePageDisplayed() {
         scrollToElement(FIRST_GAME_PAGE_DISPLAYED);
-        isDisplayed(FIRST_GAME_PAGE_DISPLAYED);
+        return isDisplayed(FIRST_GAME_PAGE_DISPLAYED);
     }
     public String getName() {
         return getText(NAME).trim();

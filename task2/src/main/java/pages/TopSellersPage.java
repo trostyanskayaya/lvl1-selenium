@@ -26,7 +26,8 @@ public class TopSellersPage extends BasePage {
     private static final By NAME_LOCATOR = By.cssSelector(".title");
     private static final By DATE_LOCATOR = By.cssSelector(".search_released");
     private static final By PRICE_LOCATOR = By.xpath("//*[@class='discount_prices']//*[@class='discount_final_price']");
-
+    private static final By NUMBER_OF_RESULTS = By.xpath("//*[@class='search_results_count']");
+    private static final By FOOTER = By.xpath("//footer");
     public TopSellersPage(WebDriver driver) {
         super(driver);
     }
@@ -64,7 +65,7 @@ public class TopSellersPage extends BasePage {
         click(NUMBER_OF_PLAYERS);
     }
     public void selectLanCoopCheckbox() {
-        scrollToElement(COOPERATIVE_LAN_CHECKBOX);
+        scrollToEnd();
         waitExplicit(COOPERATIVE_LAN_CHECKBOX);
         click(COOPERATIVE_LAN_CHECKBOX);
     }
@@ -76,7 +77,6 @@ public class TopSellersPage extends BasePage {
     }
 
     public GameData getFirstGame() {
-        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
         waitExplicit(FIRST_GAME);
         WebElement element = driver.findElement(FIRST_GAME);
         String name = element.findElement(NAME_LOCATOR).getText().trim();
@@ -105,6 +105,21 @@ public class TopSellersPage extends BasePage {
         return new FirstGamePage(driver);
     }
 
+    public int getResultsCount() {
+        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
+        waitExplicit(NUMBER_OF_RESULTS);
+        String strCount = getText(NUMBER_OF_RESULTS);
+        String count = strCount.replaceAll("[^0-9]", "");
+        return count.isEmpty() ? 0 : Integer.parseInt(count);
+    }
 
-
+    public int getGamesCount() {
+        scrollToEnd();
+        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
+        scrollToEnd();
+        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
+        scrollToEnd();
+        waitExplicit(FIRST_GAME);
+        return driver.findElements(FIRST_GAME).size();
+    }
 }

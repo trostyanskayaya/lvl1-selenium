@@ -17,7 +17,6 @@ public class TestCase2 extends TestBase {
 
         TopSellersPage topSellersPage = homePage.navigateTopSellers();
         topSellersPage.clickSeeMore();
-
         Assert.assertTrue(topSellersPage.isTopSellersDisplayed(), "Страница Лидеров продаж не открыта");
 
         topSellersPage.selectSteamOsLinuxCheckbox();
@@ -26,9 +25,21 @@ public class TestCase2 extends TestBase {
         topSellersPage.selectLanCoopCheckbox();
         topSellersPage.selectActionCheckbox();
 
+        int resultsCount = topSellersPage.getResultsCount();
+        int gamesCount = topSellersPage.getGamesCount();
+
+        Assert.assertTrue(resultsCount > 0, "Поиск не дал результатов");
+        Assert.assertTrue(gamesCount > 0, "Список игр на странице пуст");
+        Assert.assertEquals(resultsCount, gamesCount, "Количество игр в списке не соответствует указанному количеству результатов");
+
+
         GameData gameData = topSellersPage.getFirstGame();
+        Assert.assertFalse(gameData.getName().isEmpty(), "Название первой игры пустое");
+        Assert.assertNotNull(gameData.getReleaseDate(), "Дата релиза первой игры не получена");
+        Assert.assertTrue(gameData.getPrice() >= 0.0, "Цена первой игры некорректна");
+
         FirstGamePage firstGamePage = topSellersPage.clickFirstGamePage();
-        firstGamePage.firstGamePageDisplayed();
+        Assert.assertTrue(firstGamePage.firstGamePageDisplayed(), "Страница игры не открыта");
 
         Assert.assertEquals(firstGamePage.getName(), gameData.getName(), "Названия игр не совпадают");
         Assert.assertEquals(firstGamePage.getReleaseDate(), gameData.getReleaseDate(), "Даты релиза не совпадают");

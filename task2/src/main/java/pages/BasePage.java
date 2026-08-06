@@ -50,9 +50,9 @@ public abstract class BasePage {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
         wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
-    protected void scrollDown() {
+    protected void scrollToEnd() {
         JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("window.scrollBy(0, 800);"); // Прокрутить вниз на 800 пикселей
+        js.executeScript("window.scrollTo(0, document.body.scrollHeight);");
     }
 
 }
