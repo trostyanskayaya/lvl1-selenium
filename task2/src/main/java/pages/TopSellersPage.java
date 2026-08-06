@@ -13,13 +13,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class TopSellersPage extends BasePage {
-    private static final By OS_CHECKBOX = By.xpath("//*[@data-loc='SteamOS + Linux']//span[@class='tab_filter_control_checkbox']");
-    private static final By NUMBERS_OF_PLAYERS_CHECKBOX = By.xpath("//*[@data-loc='LAN Co-op']//span[@class='tab_filter_control_checkbox']");
-    private static final By TAG_GAME = By.xpath("//*[@data-loc='Action']//span[@class='tab_filter_control_checkbox']");
-
     private static final By TOP_SELLERS_MORE = By.xpath("//*[@data-searchid='default']//span[text()='Top Sellers']");
     private static final By NUMBER_OF_PLAYERS = By.xpath("//*[text()='Narrow by number of players']");
-    private static final By CHECK_NUMBERS_OF_PLAYERS = By.xpath("//*[text()='Narrow by number of players']/parent::div/following-sibling::div");
 
     private static final By TOP_SELLERS_DISPLAYED = By.xpath("//*[@class='pageheader full' and contains(text(),'Top Sellers')]");
     private static final By FIRST_GAME = By.cssSelector(".search_result_row");
@@ -27,7 +22,6 @@ public class TopSellersPage extends BasePage {
     private static final By DATE_LOCATOR = By.cssSelector(".search_released");
     private static final By PRICE_LOCATOR = By.xpath("//*[@class='discount_prices']//*[@class='discount_final_price']");
     private static final By NUMBER_OF_RESULTS = By.xpath("//*[@class='search_results_count']");
-    private static final By FOOTER = By.xpath("//footer");
     public TopSellersPage(WebDriver driver) {
         super(driver);
     }
@@ -42,39 +36,11 @@ public class TopSellersPage extends BasePage {
         return isDisplayed(TOP_SELLERS_DISPLAYED);
     }
 
-//    public void selectSteamOsLinuxCheckbox() {
-//        scrollToElement(STEAMOS_LINUX_CHECKBOX);
-//        waitExplicit(STEAMOS_LINUX_CHECKBOX);
-//        click(STEAMOS_LINUX_CHECKBOX);
-//    }
-
-    /*public void openNumberOfPlayers() {
-        scrollDown();
-        scrollDown();
-        waitExplicit(CHECK_NUMBERS_OF_PLAYERS, 15);
-        WebElement element = driver.findElement(CHECK_NUMBERS_OF_PLAYERS);
-
-        String style = element.getCssValue("style");
-        if (style.contains("display: none;")) {
-            click(CHECK_NUMBERS_OF_PLAYERS);
-        }
-    }*/
     public void clickNumbersOfPlayers() {
         scrollToElement(NUMBER_OF_PLAYERS);
         waitExplicit(NUMBER_OF_PLAYERS);
         click(NUMBER_OF_PLAYERS);
     }
-//    public void selectLanCoopCheckbox() {
-//        scrollToEnd();
-//        waitExplicit(COOPERATIVE_LAN_CHECKBOX);
-//        click(COOPERATIVE_LAN_CHECKBOX);
-//    }
-//
-//    public void selectActionCheckbox() {
-//        scrollToElement(ACTION_GAME);
-//        waitExplicit(ACTION_GAME);
-//        click(ACTION_GAME);
-//    }
 
     public GameData getFirstGame() {
         waitExplicit(FIRST_GAME);
@@ -128,11 +94,5 @@ public class TopSellersPage extends BasePage {
         scrollToElement(filterLocator);
         waitExplicit(filterLocator);
         click(filterLocator);
-    }
-
-    public boolean isFilterSelected(String xpathLocator) {
-        By filterLocator = By.xpath(xpathLocator);
-        String className = driver.findElement(filterLocator).getAttribute("class");
-        return className != null && className.contains("tab_filter_control_include");
     }
 }
