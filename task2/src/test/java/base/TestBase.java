@@ -23,6 +23,7 @@ public abstract class TestBase {
         config = DriverSingleton.getConfig();
         ObjectMapper mapper = new ObjectMapper();
         testData = mapper.readValue(new File("src/test/resources/testData.json"), TestData.class);
+        driver.get(config.getBaseUrl() + "/?l=english");
     }
 
     @AfterMethod
