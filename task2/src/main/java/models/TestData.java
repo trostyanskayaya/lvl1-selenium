@@ -41,31 +41,24 @@ public class TestData {
     public static class TestCase2Data {
         @JsonProperty("filterOsLocator")
         private String filterOsLocator;
-        @JsonProperty("filterOs")
-        private String filterOs;
+
         @JsonProperty("filterPlayersLocator")
         private String filterPlayersLocator;
-        @JsonProperty("filterPlayers")
-        private String filterPlayers;
-        @JsonProperty("filterGenre")
-        private String filterGenre;
+
+
         @JsonProperty("filterGenreLocator")
         private String filterGenreLocator;
 
-        public String getFilterOs() { return filterOs; }
-        public void setFilterOs(String filterOs) { this.filterOs = filterOs; }
 
         public String getFilterOsLocator() { return filterOsLocator; }
         public void setFilterOsLocator(String filterOsLocator) { this.filterOsLocator = filterOsLocator; }
 
-        public String getFilterPlayers() { return filterPlayers; }
-        public void setFilterPlayers(String filterPlayers) { this.filterPlayers = filterPlayers; }
+
 
         public String getFilterPlayersLocator() { return filterPlayersLocator; }
         public void setFilterPlayersLocator(String filterPlayersLocator) { this.filterPlayersLocator = filterPlayersLocator; }
 
-        public String getFilterGenre() { return filterGenre; }
-        public void setFilterGenre(String filterGenre) { this.filterGenre = filterGenre; }
+
 
         public String getFilterGenreLocator() { return filterGenreLocator; }
         public void setFilterGenreLocator(String filterGenreLocator) { this.filterGenreLocator = filterGenreLocator; }

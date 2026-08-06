@@ -3,11 +3,8 @@
     "currentPlayersLessThanOnline": true
   },
   "testCase2": {
-      "filterOs": "SteamOS + Linux",
       "filterOsLocator": "//*[@data-loc='SteamOS + Linux']//span[@class='tab_filter_control_checkbox']",
-      "filterPlayers": "LAN Co-op",
       "filterPlayersLocator": "//*[@data-loc='LAN Co-op']//span[@class='tab_filter_control_checkbox']",
-      "filterGenre": "Action",
       "filterGenreLocator": "//*[@data-loc='Action']//span[@class='tab_filter_control_checkbox']"
   }
 }
