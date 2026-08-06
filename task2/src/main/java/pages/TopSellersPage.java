@@ -25,7 +25,7 @@ public class TopSellersPage extends BasePage {
     private static final By FIRST_GAME = By.cssSelector(".search_result_row");
     private static final By NAME_LOCATOR = By.cssSelector(".title");
     private static final By DATE_LOCATOR = By.cssSelector(".search_released");
-    private static final By PRICE_LOCATOR = By.cssSelector(".search_price");
+    private static final By PRICE_LOCATOR = By.xpath("//*[@class='discount_prices']//*[@class='discount_final_price']");
 
     public TopSellersPage(WebDriver driver) {
         super(driver);
@@ -76,19 +76,23 @@ public class TopSellersPage extends BasePage {
     }
 
     public GameData getFirstGame() {
+        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
         waitExplicit(FIRST_GAME);
         WebElement element = driver.findElement(FIRST_GAME);
         String name = element.findElement(NAME_LOCATOR).getText().trim();
 
         String stringDate = element.findElement(DATE_LOCATOR).getText().trim();
-        LocalDate releaseDate = LocalDate.parse(stringDate, DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH));
+        LocalDate releaseDate = LocalDate.parse(stringDate, DateTimeFormatter.ofPattern("d MMM, yyyy", Locale.ENGLISH));
 
-        double price = 0.0;
+
         String stringPrice = element.findElement(PRICE_LOCATOR).getText().trim().replace("$", "");
-        if (!stringPrice.equals("Free")) {
-            price = Double.parseDouble(stringPrice.replace("$", ""));
+        double price = 0.0;
+        if (stringPrice.equalsIgnoreCase("Free") || stringPrice.equalsIgnoreCase("Free to Play")) {
+            price = 0.0;
+        } else {
+            String intPrice = stringPrice.replaceAll("[^0-9.]", "");
+            price = intPrice.isEmpty() ? 0.0 : Double.parseDouble(intPrice);
         }
-        price = Double.parseDouble(stringPrice);
 
         return new GameData(name, releaseDate, price);
     }
@@ -100,5 +104,7 @@ public class TopSellersPage extends BasePage {
         firstGame.click();
         return new FirstGamePage(driver);
     }
+
+
 
 }
