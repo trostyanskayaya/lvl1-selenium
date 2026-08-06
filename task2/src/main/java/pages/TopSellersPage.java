@@ -13,9 +13,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class TopSellersPage extends BasePage {
-    private static final By STEAMOS_LINUX_CHECKBOX = By.xpath("//*[@data-loc='SteamOS + Linux']//span[@class='tab_filter_control_checkbox']");
-    private static final By COOPERATIVE_LAN_CHECKBOX = By.xpath("//*[@data-loc='LAN Co-op']//span[@class='tab_filter_control_checkbox']");
-    private static final By ACTION_GAME = By.xpath("//*[@data-loc='Action']//span[@class='tab_filter_control_checkbox']");
+    private static final By OS_CHECKBOX = By.xpath("//*[@data-loc='SteamOS + Linux']//span[@class='tab_filter_control_checkbox']");
+    private static final By NUMBERS_OF_PLAYERS_CHECKBOX = By.xpath("//*[@data-loc='LAN Co-op']//span[@class='tab_filter_control_checkbox']");
+    private static final By TAG_GAME = By.xpath("//*[@data-loc='Action']//span[@class='tab_filter_control_checkbox']");
 
     private static final By TOP_SELLERS_MORE = By.xpath("//*[@data-searchid='default']//span[text()='Top Sellers']");
     private static final By NUMBER_OF_PLAYERS = By.xpath("//*[text()='Narrow by number of players']");
@@ -42,11 +42,11 @@ public class TopSellersPage extends BasePage {
         return isDisplayed(TOP_SELLERS_DISPLAYED);
     }
 
-    public void selectSteamOsLinuxCheckbox() {
-        scrollToElement(STEAMOS_LINUX_CHECKBOX);
-        waitExplicit(STEAMOS_LINUX_CHECKBOX);
-        click(STEAMOS_LINUX_CHECKBOX);
-    }
+//    public void selectSteamOsLinuxCheckbox() {
+//        scrollToElement(STEAMOS_LINUX_CHECKBOX);
+//        waitExplicit(STEAMOS_LINUX_CHECKBOX);
+//        click(STEAMOS_LINUX_CHECKBOX);
+//    }
 
     /*public void openNumberOfPlayers() {
         scrollDown();
@@ -64,17 +64,17 @@ public class TopSellersPage extends BasePage {
         waitExplicit(NUMBER_OF_PLAYERS);
         click(NUMBER_OF_PLAYERS);
     }
-    public void selectLanCoopCheckbox() {
-        scrollToEnd();
-        waitExplicit(COOPERATIVE_LAN_CHECKBOX);
-        click(COOPERATIVE_LAN_CHECKBOX);
-    }
-
-    public void selectActionCheckbox() {
-        scrollToElement(ACTION_GAME);
-        waitExplicit(ACTION_GAME);
-        click(ACTION_GAME);
-    }
+//    public void selectLanCoopCheckbox() {
+//        scrollToEnd();
+//        waitExplicit(COOPERATIVE_LAN_CHECKBOX);
+//        click(COOPERATIVE_LAN_CHECKBOX);
+//    }
+//
+//    public void selectActionCheckbox() {
+//        scrollToElement(ACTION_GAME);
+//        waitExplicit(ACTION_GAME);
+//        click(ACTION_GAME);
+//    }
 
     public GameData getFirstGame() {
         waitExplicit(FIRST_GAME);
@@ -121,5 +121,18 @@ public class TopSellersPage extends BasePage {
         scrollToEnd();
         waitExplicit(FIRST_GAME);
         return driver.findElements(FIRST_GAME).size();
+    }
+
+    public void selectFilter(String xpathLocator) {
+        By filterLocator = By.xpath(xpathLocator);
+        scrollToElement(filterLocator);
+        waitExplicit(filterLocator);
+        click(filterLocator);
+    }
+
+    public boolean isFilterSelected(String xpathLocator) {
+        By filterLocator = By.xpath(xpathLocator);
+        String className = driver.findElement(filterLocator).getAttribute("class");
+        return className != null && className.contains("tab_filter_control_include");
     }
 }

@@ -19,11 +19,15 @@ public class TestCase2 extends TestBase {
         topSellersPage.clickSeeMore();
         Assert.assertTrue(topSellersPage.isTopSellersDisplayed(), "Страница Лидеров продаж не открыта");
 
-        topSellersPage.selectSteamOsLinuxCheckbox();
-        //topSellersPage.openNumberOfPlayers();
+        String osLocator = testData.getTestCase2().getFilterOsLocator();
+        topSellersPage.selectFilter(osLocator);
+
         topSellersPage.clickNumbersOfPlayers();
-        topSellersPage.selectLanCoopCheckbox();
-        topSellersPage.selectActionCheckbox();
+        String playersLocator = testData.getTestCase2().getFilterPlayersLocator();
+        topSellersPage.selectFilter(playersLocator);
+
+        String genreLocator = testData.getTestCase2().getFilterGenreLocator();
+        topSellersPage.selectFilter(genreLocator);
 
         int resultsCount = topSellersPage.getResultsCount();
         int gamesCount = topSellersPage.getGamesCount();

@@ -14,15 +14,18 @@ public class TestCase1 extends TestBase {
         homePage.open(config.getBaseUrl());
 
         AboutPage aboutPage = homePage.clickAboutLink();
-        aboutPage.aboutLoaded();
+        Assert.assertTrue(aboutPage.aboutLoaded(), "страница About не загружена");
 
         int onlinePlayers = aboutPage.getOnlinePlayers();
         int inGamePlayers = aboutPage.getInGamePlayers();
+        Assert.assertTrue(onlinePlayers > 0, "Количество онлайн-игроков <= 0");
+        Assert.assertTrue(inGamePlayers > 0, "Количество игроков в игре <= 0");
+        boolean isLess = inGamePlayers < onlinePlayers;
 
-        Assert.assertTrue(onlinePlayers > inGamePlayers, "Число игроков сейчас должно быть меньше, чем онлайн");
+        Assert.assertEquals(isLess, testData.getTestCase1().isCurrentPlayersLessThanOnline(), "Число игроков сейчас должно быть меньше, чем онлайн");
 
         StorePage storePage = aboutPage.clickStoreLink();
-        storePage.storeLoaded();
+        Assert.assertTrue(storePage.storeLoaded(), "Страница магазина не загружена");
 
     }
 

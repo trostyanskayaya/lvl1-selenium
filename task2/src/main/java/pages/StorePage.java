@@ -10,7 +10,7 @@ public class StorePage extends BasePage {
         super(driver);
     }
 
-    public void storeLoaded() {
-        isDisplayed(STORE_DISPLAYED);
+    public boolean storeLoaded() {
+        return isDisplayed(STORE_DISPLAYED);
     }
 }

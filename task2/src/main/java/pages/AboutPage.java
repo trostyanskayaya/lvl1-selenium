@@ -15,8 +15,8 @@ public class AboutPage extends BasePage{
         this.header = new HeaderPage(driver);
     }
 
-    public void aboutLoaded() {
-        isDisplayed(ABOUT_DISPLAYED);
+    public boolean aboutLoaded() {
+        return isDisplayed(ABOUT_DISPLAYED);
     }
 
     public int getOnlinePlayers() {
