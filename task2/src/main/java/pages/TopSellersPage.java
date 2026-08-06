@@ -10,6 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Locale;
 
 public class TopSellersPage extends BasePage {
@@ -44,7 +45,8 @@ public class TopSellersPage extends BasePage {
 
     public GameData getFirstGame() {
         waitExplicit(FIRST_GAME);
-        WebElement element = driver.findElement(FIRST_GAME);
+        List<WebElement> games = driver.findElements(FIRST_GAME);
+        WebElement element = games.get(0);
         String name = element.findElement(NAME_LOCATOR).getText().trim();
 
         String stringDate = element.findElement(DATE_LOCATOR).getText().trim();
@@ -64,15 +66,17 @@ public class TopSellersPage extends BasePage {
     }
 
     public FirstGamePage clickFirstGamePage() {
-        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
+        waitExplicit(FIRST_GAME);
+        List<WebElement> games = driver.findElements(FIRST_GAME);
+        WebElement firstGame = games.get(0);
+
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
-        WebElement firstGame = wait.until(ExpectedConditions.elementToBeClickable(FIRST_GAME));
+        wait.until(ExpectedConditions.elementToBeClickable(firstGame));
         firstGame.click();
         return new FirstGamePage(driver);
     }
 
     public int getResultsCount() {
-        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
         waitExplicit(NUMBER_OF_RESULTS);
         String strCount = getText(NUMBER_OF_RESULTS);
         String count = strCount.replaceAll("[^0-9]", "");
@@ -94,5 +98,7 @@ public class TopSellersPage extends BasePage {
         scrollToElement(filterLocator);
         waitExplicit(filterLocator);
         click(filterLocator);
+        waitForPageLoad();
+
     }
 }
