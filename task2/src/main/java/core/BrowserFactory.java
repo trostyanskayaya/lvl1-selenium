@@ -6,6 +6,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
 public class BrowserFactory {
+    private BrowserFactory() {}
     public static WebDriver createDriver() {
         Config config = DriverSingleton.getConfig();
 
