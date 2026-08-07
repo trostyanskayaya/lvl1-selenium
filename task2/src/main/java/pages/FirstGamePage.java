@@ -8,17 +8,16 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class FirstGamePage extends BasePage {
-    private static final By FIRST_GAME_PAGE_DISPLAYED = By.xpath("//*[@class='game_area_purchase_game']//*[@data-price-final]");
     private static final By NAME = By.xpath("//*[@id='appHubAppName']");
     private static final By DATE = By.xpath("//*[@class='date']");
-    private static final By PRICE = By.xpath("//*[@class='game_area_purchase_game']//*[@data-price-final]");
+    private static final By PRICE = By.xpath("//*[contains(@class,'game_area_purchase_game')]//*[@class='game_purchase_price price']");
     public FirstGamePage(WebDriver driver) {
         super(driver);
     }
 
     public boolean firstGamePageDisplayed() {
-        scrollToElement(FIRST_GAME_PAGE_DISPLAYED);
-        return isDisplayed(FIRST_GAME_PAGE_DISPLAYED);
+        scrollToElement(PRICE);
+        return isDisplayed(PRICE);
     }
     public String getName() {
         return getText(NAME).trim();

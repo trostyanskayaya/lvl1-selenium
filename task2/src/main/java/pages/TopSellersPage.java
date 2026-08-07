@@ -2,6 +2,7 @@ package pages;
 
 import models.GameData;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -21,11 +22,13 @@ public class TopSellersPage extends BasePage {
     private static final By FIRST_GAME = By.cssSelector(".search_result_row");
     private static final By NAME_LOCATOR = By.cssSelector(".title");
     private static final By DATE_LOCATOR = By.cssSelector(".search_released");
-    private static final By PRICE_LOCATOR = By.xpath("//*[@class='discount_prices']//*[@class='discount_final_price']");
+    private static final By PRICE_LOCATOR = By.cssSelector(".discount_prices .discount_final_price");
     private static final By NUMBER_OF_RESULTS = By.xpath("//*[@class='search_results_count']");
     public TopSellersPage(WebDriver driver) {
         super(driver);
     }
+
+
 
     public void clickSeeMore() {
         scrollToElement(TOP_SELLERS_MORE);
@@ -41,6 +44,7 @@ public class TopSellersPage extends BasePage {
         scrollToElement(NUMBER_OF_PLAYERS);
         waitExplicit(NUMBER_OF_PLAYERS);
         click(NUMBER_OF_PLAYERS);
+        waitForPageLoad();
     }
 
     public GameData getFirstGame() {
@@ -84,21 +88,29 @@ public class TopSellersPage extends BasePage {
     }
 
     public int getGamesCount() {
-        scrollToEnd();
-        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
-        scrollToEnd();
-        try { Thread.sleep(2000); } catch (InterruptedException e) { e.printStackTrace(); }
-        scrollToEnd();
-        waitExplicit(FIRST_GAME);
-        return driver.findElements(FIRST_GAME).size();
+        int currentCount = driver.findElements(FIRST_GAME).size();
+        while (true) {
+            scrollToEnd();
+            try {
+                new WebDriverWait(driver, Duration.ofSeconds(3))
+                        .until(ExpectedConditions.numberOfElementsToBeMoreThan(FIRST_GAME, currentCount));
+                currentCount = driver.findElements(FIRST_GAME).size();
+            } catch (TimeoutException e) {
+                break;
+            }
+        }
+        return currentCount;
     }
 
     public void selectFilter(String xpathLocator) {
         By filterLocator = By.xpath(xpathLocator);
         scrollToElement(filterLocator);
         waitExplicit(filterLocator);
-        click(filterLocator);
-        waitForPageLoad();
 
+        WebElement firstResult = driver.findElement(FIRST_GAME);
+        clickWithJS(filterLocator);
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(ExpectedConditions.stalenessOf(firstResult));
+        waitExplicit(FIRST_GAME);
     }
 }
