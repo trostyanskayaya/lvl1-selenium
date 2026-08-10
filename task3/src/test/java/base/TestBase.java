@@ -1,0 +1,61 @@
+package base;
+
+import core.DriverSingleton;
+import models.Config;
+import models.TestData;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import utils.JsonReader;
+
+import java.io.IOException;
+import java.lang.reflect.Method;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public abstract class TestBase {
+    protected Config config;
+    protected TestData testData;
+    protected static final Logger log = LoggerFactory.getLogger(TestBase.class);
+
+    @BeforeMethod
+    public void setUp(Method method) {
+        try {
+            log.info("Начало теста: {}", method.getName());
+            config = DriverSingleton.getConfig();
+            testData = JsonReader.readJson("testdata.json", TestData.class);
+            DriverSingleton.getDriver().get(config.getBaseUrl());
+        } catch (Exception e) {
+            log.error("Ошибка в setUp", e);
+            throw e;
+        }
+    }
+
+    @AfterMethod
+    public void tearDown(ITestResult result) {
+        try {
+            if (result.getStatus() == ITestResult.FAILURE) {
+                log.error("Тест '{}' упал", result.getName());
+                byte[] screenshot = ((TakesScreenshot) DriverSingleton.getDriver())
+                        .getScreenshotAs(OutputType.BYTES);
+                try {
+                    String path = "screenshots/" + result.getName() + "_" + System.currentTimeMillis() + ".png";
+                    Files.createDirectories(Paths.get("screenshots"));
+                    Files.write(Paths.get(path), screenshot);
+                    log.error("Скриншот сохранён: {}", path);
+                } catch (IOException e) {
+                    log.error("Не удалось сохранить скриншот", e);
+                }
+            } else {
+                log.info("Конец теста: {} — {}", result.getName(),
+                        result.getStatus() == ITestResult.SUCCESS ? "PASSED" : "SKIPPED");
+            }
+        } finally {
+            DriverSingleton.closeDriver();
+        }
+    }
+}
