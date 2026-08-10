@@ -1,72 +1,76 @@
 package pages;
 
-import models.Config;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
+import core.DriverSingleton;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import utils.JsReader;
 
 import java.time.Duration;
 
 public abstract class BasePage {
-     protected WebDriver driver;
-     protected int timeout = 10;
+     private final By PAGE_LOCATOR;
+     protected int timeout = DriverSingleton.getConfig().getTimeout();
 
-    public BasePage(WebDriver driver) {
-        this.driver = driver;
+    protected BasePage(By PAGE_LOCATOR) {
+        this.PAGE_LOCATOR = PAGE_LOCATOR;
     }
 
-    protected BasePage() {
+    public boolean isPageLoaded() {
+        try {
+            waitExplicit(PAGE_LOCATOR);
+            return !DriverSingleton.getDriver().findElements(PAGE_LOCATOR).isEmpty();
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 
     protected void click(By locator) {
-        driver.findElement(locator).click();
+        DriverSingleton.getDriver().findElement(locator).click();
     }
 
     protected void openURL(String url) {
-        driver.get(url);
+        DriverSingleton.getDriver().get(url);
     }
 
     protected void sendText(By locator, String text) {
-        driver.findElement(locator).sendKeys(text);
+        DriverSingleton.getDriver().findElement(locator).sendKeys(text);
     }
 
     protected String getText(By locator) {
-        return driver.findElement(locator).getText();
+        return DriverSingleton.getDriver().findElement(locator).getText();
     }
 
     protected boolean isDisplayed(By locator) {
-        return driver.findElement(locator).isDisplayed();
+        return DriverSingleton.getDriver().findElement(locator).isDisplayed();
     }
 
     protected void scrollToElement(By locator) {
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("arguments[0].scrollIntoView({block: 'center'});", driver.findElement(locator));
+        ((JavascriptExecutor) DriverSingleton.getDriver())
+                .executeScript(JsReader.read("scroll_into_view.js"),
+                        DriverSingleton.getDriver().findElement(locator));
     }
 
     protected void waitExplicit(By locator) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
+        WebDriverWait wait = new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(timeout));
         wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
     protected void scrollToEnd() {
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("window.scrollTo(0, document.body.scrollHeight);");
+        ((JavascriptExecutor) DriverSingleton.getDriver())
+                .executeScript(JsReader.read("scroll_to_end.js"));
     }
     protected boolean isPageLoading() {
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        return (Boolean) js.executeScript("return document.readyState !== 'complete'");
+        return (Boolean) ((JavascriptExecutor) DriverSingleton.getDriver())
+                .executeScript(JsReader.read("check_page_loading.js"));
     }
 
     protected void waitForPageLoad() {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
+        WebDriverWait wait = new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(timeout));
         wait.until(webDriver -> !isPageLoading());
     }
     protected void clickWithJS(By locator) {
-        WebElement element = driver.findElement(locator);
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("arguments[0].click();", element);
+        WebElement element = DriverSingleton.getDriver().findElement(locator);
+        ((JavascriptExecutor) DriverSingleton.getDriver())
+                .executeScript(JsReader.read("click.js"), element);
     }
 }

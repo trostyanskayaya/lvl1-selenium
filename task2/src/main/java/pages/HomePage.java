@@ -6,25 +6,23 @@ import org.openqa.selenium.WebDriver;
 public class HomePage extends BasePage {
     private final HeaderPage header;
     private static final By TOP_SELLERS_LINK = By.xpath("//*[@id='tab_topsellers_content_trigger']");
-    public HomePage(WebDriver driver) {
-        super(driver);
-        this.header = new HeaderPage(driver);
+    public HomePage() {
+        super(TOP_SELLERS_LINK);
+        this.header = new HeaderPage();
     }
 
-    public AboutPage clickAboutLink() {
+    public void clickAboutLink() {
         header.clickAbout();
-        return new AboutPage(driver);
     }
 
     public void open(String url) {
         openURL(url);
     }
 
-    public TopSellersPage navigateTopSellers() {
+    public void navigateTopSellers() {
         scrollToElement(TOP_SELLERS_LINK);
         waitExplicit(TOP_SELLERS_LINK);
         click(TOP_SELLERS_LINK);
-        return new TopSellersPage(driver);
     }
 
 

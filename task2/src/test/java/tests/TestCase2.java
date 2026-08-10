@@ -4,6 +4,7 @@ import base.TestBase;
 import models.GameData;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 import pages.FirstGamePage;
 import pages.HomePage;
 import pages.TopSellersPage;
@@ -12,12 +13,13 @@ public class TestCase2 extends TestBase {
 
     @Test
     public void testTopSellersFilters() {
-        HomePage homePage = new HomePage(driver);
+        HomePage homePage = new HomePage();
         homePage.open(config.getBaseUrl());
 
-        TopSellersPage topSellersPage = homePage.navigateTopSellers();
+        homePage.navigateTopSellers();
+        TopSellersPage topSellersPage = new TopSellersPage();
         topSellersPage.clickSeeMore();
-        Assert.assertTrue(topSellersPage.isTopSellersDisplayed(), "Страница Лидеров продаж не открыта");
+        Assert.assertTrue(topSellersPage.isPageLoaded(), "Страница Лидеров продаж не открыта");
 
         String osLocator = testData.getTestCase2().getFilterOsLocator();
         topSellersPage.selectFilter(osLocator);
@@ -36,18 +38,22 @@ public class TestCase2 extends TestBase {
         Assert.assertTrue(gamesCount > 0, "Список игр на странице пуст");
         Assert.assertEquals(resultsCount, gamesCount, "Количество игр в списке не соответствует указанному количеству результатов");
 
-
         GameData gameData = topSellersPage.getFirstGame();
-        Assert.assertFalse(gameData.getName().isEmpty(), "Название первой игры пустое");
-        Assert.assertNotNull(gameData.getReleaseDate(), "Дата релиза первой игры не получена");
-        Assert.assertTrue(gameData.getPrice() >= 0.0, "Цена первой игры некорректна");
 
-        FirstGamePage firstGamePage = topSellersPage.clickFirstGamePage();
-        Assert.assertTrue(firstGamePage.firstGamePageDisplayed(), "Страница игры не открыта");
+        SoftAssert softAssert = new SoftAssert();
+        softAssert.assertFalse(gameData.getName().isEmpty(), "Название первой игры пустое");
+        softAssert.assertNotNull(gameData.getReleaseDate(), "Дата релиза первой игры не получена");
+        softAssert.assertTrue(gameData.getPrice() >= 0.0, "Цена первой игры некорректна");
+        softAssert.assertAll();
 
-        Assert.assertEquals(firstGamePage.getName(), gameData.getName(), "Названия игр не совпадают");
-        //Assert.assertEquals(firstGamePage.getReleaseDate(), gameData.getReleaseDate(), "Даты релиза не совпадают");
-        Assert.assertEquals(firstGamePage.getPrice(), gameData.getPrice(), 0.01, "Цены не совпадают");
+        topSellersPage.clickFirstGamePage();
+        FirstGamePage firstGamePage = new FirstGamePage();
+        Assert.assertTrue(firstGamePage.isPageLoaded(), "Страница игры не открыта");
 
+        SoftAssert softAssert2 = new SoftAssert();
+        softAssert2.assertEquals(firstGamePage.getName(), gameData.getName(), "Названия игр не совпадают");
+        softAssert2.assertEquals(firstGamePage.getReleaseDate(), gameData.getReleaseDate(), "Даты релиза не совпадают");
+        softAssert2.assertEquals(firstGamePage.getPrice(), gameData.getPrice(), 0.01, "Цены не совпадают");
+        softAssert2.assertAll();
     }
 }

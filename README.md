@@ -29,8 +29,17 @@
 
 ## Как проверить
 
-1. Убедитесь, что зависимости Maven загружены.
-2. Откройте класс `tests.TestCase1` или `tests.TestCase2` в IntelliJ IDEA.
-3. Запустите тесты через TestNG или выполните в терминале:
+1. Перейти в директорию проекта:
+     ```bash                                                                                                                                        
+     cd task2                                                                                                                                       
+                                                                                                                                                    
+2. Загрузить зависимости:  
+    ```bash
+   mvn dependency:resolve
+3. Запустить все тесты:                                                                                                                           
    ```bash
-   mvn test
+    mvn test
+4. Запустить конкретный тест:  
+    ```bash
+   mvn test -Dtest=TestCase1                                                                                                                         
+   mvn test -Dtest=TestCase2 

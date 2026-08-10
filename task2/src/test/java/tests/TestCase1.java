@@ -10,11 +10,13 @@ import pages.StorePage;
 public class TestCase1 extends TestBase {
     @Test
     public void testOpenAbout() {
-        HomePage homePage = new HomePage(driver);
+        HomePage homePage = new HomePage();
         homePage.open(config.getBaseUrl());
+        Assert.assertTrue(homePage.isPageLoaded(), "Главная страница не открыта");
 
-        AboutPage aboutPage = homePage.clickAboutLink();
-        Assert.assertTrue(aboutPage.aboutLoaded(), "страница About не загружена");
+        homePage.clickAboutLink();
+        AboutPage aboutPage = new AboutPage();
+        Assert.assertTrue(aboutPage.isPageLoaded(), "страница About не загружена");
 
         int onlinePlayers = aboutPage.getOnlinePlayers();
         int inGamePlayers = aboutPage.getInGamePlayers();
@@ -24,8 +26,9 @@ public class TestCase1 extends TestBase {
 
         Assert.assertEquals(isLess, testData.getTestCase1().isCurrentPlayersLessThanOnline(), "Число игроков сейчас должно быть меньше, чем онлайн");
 
-        StorePage storePage = aboutPage.clickStoreLink();
-        Assert.assertTrue(storePage.storeLoaded(), "Страница магазина не загружена");
+        aboutPage.clickStoreLink();
+        StorePage storePage = new StorePage();
+        Assert.assertTrue(storePage.isPageLoaded(), "Страница магазина не загружена");
 
     }
 

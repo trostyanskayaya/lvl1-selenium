@@ -5,18 +5,14 @@ import org.openqa.selenium.WebDriver;
 
 public class AboutPage extends BasePage{
     private static final By ABOUT_DISPLAYED = By.xpath("//*[contains(@class,'gamers_in_game')]");
-    private static By GAMERS_ONLINE = By.xpath("//*[contains(@class,'gamers_online')]/parent::div");
-    private static By GAMERS_IN_GAME = By.xpath("//*[contains(@class,'gamers_in_game')]/parent::div");
+    private static final By GAMERS_ONLINE = By.xpath("//*[contains(*/@class,'gamers_online')]");
+    private static final By GAMERS_IN_GAME = By.xpath("//*[contains(*/@class,'gamers_in_game')]");
 
     private final HeaderPage header;
 
-    public AboutPage(WebDriver driver) {
-        super(driver);
-        this.header = new HeaderPage(driver);
-    }
-
-    public boolean aboutLoaded() {
-        return isDisplayed(ABOUT_DISPLAYED);
+    public AboutPage() {
+        super(ABOUT_DISPLAYED);
+        this.header = new HeaderPage();
     }
 
     public int getOnlinePlayers() {
@@ -29,8 +25,7 @@ public class AboutPage extends BasePage{
         return text.isEmpty() ? 0 : Integer.parseInt(text);
     }
 
-    public StorePage clickStoreLink() {
+    public void clickStoreLink() {
         header.clickStore();
-        return new StorePage(driver);
     }
 }

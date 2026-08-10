@@ -1,28 +1,33 @@
 package pages;
 
+import core.DriverSingleton;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-public class HeaderPage {
-    private final WebDriver driver;
+public class HeaderPage extends BasePage {
     private static final By STORE_LINK = By.xpath("//*[@role='navigation']//a[contains(text(), 'STORE')]");
     private static final By COMMUNITY_LINK = By.xpath("");
     private static final By ABOUT_LINK = By.xpath("//*[@class='supernav_container']//a[contains(text(), 'About')]");
     private static final By SUPPORT_LINK = By.xpath("");
 
-    public HeaderPage(WebDriver driver) {
-        this.driver = driver;
+    public HeaderPage(By PAGE_LOCATOR) {
+        super(PAGE_LOCATOR);
     }
+
+    public HeaderPage() {
+        super(STORE_LINK);
+    }
+
     public void clickStore() {
-        driver.findElement(STORE_LINK).click();
+        click(STORE_LINK);
     }
     public void clickCommunity() {
-        driver.findElement(COMMUNITY_LINK).click();
+        DriverSingleton.getDriver().findElement(COMMUNITY_LINK).click();
     }
     public void clickAbout() {
-        driver.findElement(ABOUT_LINK).click();
+        click(ABOUT_LINK);
     }
     public void clickSupport() {
-        driver.findElement(SUPPORT_LINK).click();
+        DriverSingleton.getDriver().findElement(SUPPORT_LINK).click();
     }
 }
