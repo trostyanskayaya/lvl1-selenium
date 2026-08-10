@@ -1,0 +1,45 @@
+package core;
+
+import models.Config;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class BrowserFactory {
+    private static final Logger log = LoggerFactory.getLogger(BrowserFactory.class);
+
+    private BrowserFactory() {}
+
+    public static WebDriver createDriver(Config config) {
+        switch (config.getBrowser().toLowerCase()) {
+            case "chrome":
+                return createChrome(config);
+            case "firefox":
+                return createFirefox(config);
+            default:
+                throw new IllegalArgumentException("Неизвестный браузер: " + config.getBrowser());
+        }
+    }
+
+    private static WebDriver createChrome(Config config) {
+        log.info("Создаю ChromeDriver, язык: {}", config.getLanguage());
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--incognito");
+        options.addArguments("--start-maximized");
+        options.addArguments("--disable-search-engine-choice-screen");
+        options.addArguments("--lang=" + config.getLanguage());
+        return new ChromeDriver(options);
+    }
+
+    private static WebDriver createFirefox(Config config) {
+        log.info("Создаю FirefoxDriver, язык: {}", config.getLanguage());
+        FirefoxOptions options = new FirefoxOptions();
+        options.addArguments("-private");
+        options.addPreference("intl.accept_languages", config.getLanguage());
+        return new FirefoxDriver(options);
+    }
+}

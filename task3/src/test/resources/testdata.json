@@ -1,0 +1,8 @@
+{
+  "testCase1": {
+    "alertText": "You clicked a button",
+    "confirmText": "Do you confirm action?",
+    "promptText": "Please enter your name",
+    "confirmResultText": "You selected Ok"
+  }
+}
