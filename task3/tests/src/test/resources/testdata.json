@@ -4,5 +4,9 @@
     "confirmText": "Do you confirm action?",
     "confirmResultText": "You selected Ok",
     "promptText": "Please enter your name"
+  },
+  "testCase2": {
+    "parentFrame": "Parent frame",
+    "childFrame": "Child Iframe"
   }
 }

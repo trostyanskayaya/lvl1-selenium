@@ -1,8 +1,14 @@
 package utils;
 
 import core.DriverSingleton;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.time.Duration;
 
 public class FrameUtil {
     private static final Logger log = LoggerFactory.getLogger(FrameUtil.class);
@@ -27,5 +33,19 @@ public class FrameUtil {
     public static void switchToFrame(String name) {
         log.info("Переключаюсь на фрейм '{}'", name);
         DriverSingleton.getDriver().switchTo().frame(name);
+        new WebDriverWait(DriverSingleton.getDriver(),
+                Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
+                .until(webDriver -> ((JavascriptExecutor) webDriver)
+                        .executeScript("return document.readyState").equals("complete"));
+    }
+
+    public static void switchToFrame(By locator) {
+        log.info("Переключаюсь на фрейм по локатору: {}", locator);
+        WebElement frame = DriverSingleton.getDriver().findElement(locator);
+        DriverSingleton.getDriver().switchTo().frame(frame);
+        new WebDriverWait(DriverSingleton.getDriver(),
+                Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
+                .until(webDriver -> ((JavascriptExecutor) webDriver)
+                        .executeScript("return document.readyState").equals("complete"));
     }
 }

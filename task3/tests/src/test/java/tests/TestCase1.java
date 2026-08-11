@@ -1,10 +1,9 @@
 package tests;
 
 import base.TestBase;
-import models.TestData;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-import pages.AlertsFrameWindowsMenu;
+import pages.Menu;
 import pages.AlertsPage;
 import pages.MainPage;
 import utils.AlertUtil;
@@ -18,7 +17,7 @@ public class TestCase1 extends TestBase {
         Assert.assertTrue(mainPage.isPageLoaded());
         mainPage.clickAlertFrameWindow();
 
-        AlertsFrameWindowsMenu menu = new AlertsFrameWindowsMenu();
+        Menu menu = new Menu();
         Assert.assertTrue(menu.isPageLoaded());
         menu.clickAlert();
 
