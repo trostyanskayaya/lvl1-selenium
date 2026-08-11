@@ -10,11 +10,13 @@ import org.slf4j.LoggerFactory;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeSuite;
 import utils.JsonReader;
 
 import java.io.IOException;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public abstract class TestBase {
@@ -56,6 +58,33 @@ public abstract class TestBase {
             }
         } finally {
             DriverSingleton.closeDriver();
+        }
+    }
+
+    @BeforeSuite
+    public void beforeSuite() {
+        try {
+            new java.io.FileWriter("logs/test-run.log", false).close();
+            log.info("Лог очищен");
+        } catch (IOException e) {
+            log.error("Не удалось очистить лог", e);
+        }
+        try {
+            Path screenshotsDir = Paths.get("screenshots");
+            if (Files.exists(screenshotsDir)) {
+                Files.walk(screenshotsDir)
+                        .filter(Files::isRegularFile)
+                        .forEach(file -> {
+                            try {
+                                Files.delete(file);
+                            } catch (IOException e) {
+                                log.error("Не удалось удалить скриншот: {}", file, e);
+                            }
+                        });
+            }
+            log.info("Скриншоты очищены");
+        } catch (IOException e) {
+            log.error("Не удалось очистить папку скриншотов", e);
         }
     }
 }

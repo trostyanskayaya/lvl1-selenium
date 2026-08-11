@@ -2,6 +2,7 @@ package utils;
 
 import core.DriverSingleton;
 import org.openqa.selenium.Alert;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -39,5 +40,14 @@ public class AlertUtil {
     public static void sendKeys(String text) {
         log.info("Ввожу текст в алерт: '{}'", text);
         waitForAlert().sendKeys(text);
+    }
+
+    public static boolean isPresent() {
+        try {
+            waitForAlert();
+            return true;
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 }

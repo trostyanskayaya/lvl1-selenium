@@ -1,11 +1,14 @@
 package tests;
 
 import base.TestBase;
+import models.TestData;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.AlertsFrameWindowsMenu;
 import pages.AlertsPage;
 import pages.MainPage;
+import utils.AlertUtil;
+import utils.RandomUtil;
 
 public class TestCase1 extends TestBase {
 
@@ -21,6 +24,25 @@ public class TestCase1 extends TestBase {
 
         AlertsPage alertsPage = new AlertsPage();
         Assert.assertTrue(alertsPage.isPageLoaded());
+
+        alertsPage.clickAlertBtn();
+        Assert.assertEquals(AlertUtil.getText(), testData.getTestCase1().getAlertText(), "Текст алерта не соответствует заданному.");
+        AlertUtil.accept();
+        Assert.assertFalse(AlertUtil.isPresent(), "Алерт не закрылся");
+
+        alertsPage.clickConfirmBtn();
+        Assert.assertEquals(AlertUtil.getText(), testData.getTestCase1().getConfirmText(), "Текст подтверждения не соответствует заданному.");
+        AlertUtil.accept();
+        Assert.assertFalse(AlertUtil.isPresent(), "Подтверждение не закрылось");
+        Assert.assertEquals(alertsPage.getResult(alertsPage.getConfirmResult()), testData.getTestCase1().getConfirmResultText(), "рядом с кнопкой нет текста" + testData.getTestCase1().getConfirmResultText());
+
+        alertsPage.clickPromptBtn();
+        Assert.assertEquals(AlertUtil.getText(), testData.getTestCase1().getPromptText(), "Текст подсказки не соответствует заданному.");
+        String randomStrPrompt = RandomUtil.randomStr();
+        AlertUtil.sendKeys(randomStrPrompt);
+        AlertUtil.accept();
+        Assert.assertFalse(AlertUtil.isPresent(), "Подсказка не закрылась");
+        Assert.assertTrue(alertsPage.getResult(alertsPage.getPromptResult()).contains(randomStrPrompt), "Текст результата подсказки не соответствует введенному");
 
     }
 }

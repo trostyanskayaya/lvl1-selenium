@@ -1,6 +1,6 @@
 {
   "baseUrl": "https://demoqa.com/",
   "browser": "chrome",
-  "timeout": 20,
+  "timeout": 2,
   "language": "en"
 }
