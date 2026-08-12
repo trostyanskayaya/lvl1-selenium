@@ -9,7 +9,7 @@ public class Menu extends BaseForm {
             By.xpath("//a[@href='/alerts']"),
             "Alerts");
     private final Button browserWindowsMenuItem = new Button(
-            By.xpath("//a[@href='/browserWindows']"),
+            By.xpath("//a[@href='/browser-windows']"),
             "Browser Windows");
     private final Button nestedFramesItem = new Button(
             By.xpath("//span[text()='Nested Frames']"),
