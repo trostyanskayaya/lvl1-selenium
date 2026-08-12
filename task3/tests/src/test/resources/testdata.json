@@ -8,5 +8,25 @@
   "testCase2": {
     "parentFrame": "Parent frame",
     "childFrame": "Child Iframe"
+  },
+  "testCase3": {
+    "users": [
+      {
+        "firstName": "Jon",
+        "lastName": "Snow",
+        "email": "knownothing@gmail.com",
+        "age": "30",
+        "salary": "3000",
+        "department": "alpha"
+      },
+      {
+        "firstName": "Buttercup",
+        "lastName": "Cumbersnatch",
+        "email": "BudapestCandygram@mail.ru",
+        "age": "41",
+        "salary": "2000",
+        "department": "beta"
+      }
+    ]
   }
 }

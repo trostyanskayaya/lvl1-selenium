@@ -10,6 +10,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import utils.JsReader;
+import utils.JsUtil;
 
 import java.time.Duration;
 import java.util.List;
@@ -48,10 +49,7 @@ public abstract class BaseElement {
     }
 
     private void scrollToElement(By locator) {
-        log.debug("Скроллю к элементу '{}'", name);
-        ((JavascriptExecutor) DriverSingleton.getDriver())
-                .executeScript(JsReader.read("scroll_into_view.js"),
-                        DriverSingleton.getDriver().findElement(locator));
+        JsUtil.scrollToElement(locator);
     }
 
     public void click() {
@@ -75,13 +73,5 @@ public abstract class BaseElement {
         } catch (TimeoutException e) {
             return false;
         }
-    }
-
-    public String getAttribute(Attribute attribute) {
-        return findElement().getAttribute(attribute.getValue());
-    }
-
-    public String getAttribute(String attribute) {
-        return findElement().getAttribute(attribute);
     }
 }

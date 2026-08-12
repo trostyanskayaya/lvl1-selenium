@@ -17,6 +17,9 @@ public class Menu extends BaseForm {
     private final Button framesItem = new Button(
             By.xpath("//a[@href='/frames']"),
             "Frames");
+    private final Button webTablesItem = new Button(
+            By.xpath("//a[@href='/webtables']"),
+            "Web Tables");
 
     public Menu() {
         super(PAGE_LOCATOR, "Menu");
@@ -26,14 +29,18 @@ public class Menu extends BaseForm {
         alertsMenuItem.click();
     }
 
-    public void clickBrowserWindows() {
-        browserWindowsMenuItem.click();
-    }
-
     public void clickNestedFrames() {
         nestedFramesItem.click();    }
 
     public void clickFrames() {
         framesItem.click();
+    }
+
+    public void clickWebTables() {
+        webTablesItem.click();
+    }
+
+    public void clickBrowserWindows() {
+        browserWindowsMenuItem.click();
     }
 }

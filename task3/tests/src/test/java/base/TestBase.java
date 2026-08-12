@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 import utils.JsonReader;
@@ -29,12 +30,16 @@ public abstract class TestBase {
         try {
             log.info("Начало теста: {}", method.getName());
             config = DriverSingleton.getConfig();
-            testData = JsonReader.readJson("testdata.json", TestData.class);
             DriverSingleton.getDriver().get(config.getBaseUrl());
         } catch (Exception e) {
             log.error("Ошибка в setUp", e);
             throw e;
         }
+    }
+
+    @BeforeClass
+    public void setUpClass() {
+        testData = JsonReader.readJson("testdata.json", TestData.class);
     }
 
     @AfterMethod

@@ -9,6 +9,9 @@ public class MainPage extends BaseForm {
     private final Button alertsFrameWindowBtn = new Button(By.xpath(
             "//a[@href='/alertsWindows']"),
             "Alerts, Frame & Windows");
+    private final Button elementsBtn = new Button(By.xpath(
+            "//a[@href='/elements']"),
+            "Elements");
 
     public MainPage() {
         super(PAGE_LOCATOR, "Main Page");
@@ -17,4 +20,9 @@ public class MainPage extends BaseForm {
     public void clickAlertFrameWindow() {
         alertsFrameWindowBtn.click();
     }
+
+    public void clickElements() {
+        elementsBtn.click();
+    }
+
 }
