@@ -60,6 +60,24 @@ public abstract class BaseElement {
         findElement().click();
     }
 
+    protected WebElement findElementWithoutClick() {
+        try {
+            return new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(timeout))
+                    .until(ExpectedConditions.presenceOfElementLocated(locator));
+        } catch (TimeoutException e) {
+            log.error("Элемент '{}' не найден за {} сек. Локатор: {}", name, timeout, locator);
+            throw e;
+        }
+    }
+
+    public String getAttributeWithoutClick(Attribute attribute) {
+        return findElementWithoutClick().getAttribute(attribute.getValue());
+    }
+
+    public String getAttribute(Attribute attribute) {
+        return findElement().getAttribute(attribute.getValue());
+    }
+
     public void clickWithJS() {
         log.info("JS-клик по элементу '{}'", name);
         WebElement element = DriverSingleton.getDriver().findElement(locator);

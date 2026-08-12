@@ -45,7 +45,6 @@ public class WindowUtil {
     public static void closeCurrentTab() {
         log.info("Закрываю текущую вкладку");
         DriverSingleton.getDriver().close();
-        JsUtil.waitForPageReady();
     }
 
 }

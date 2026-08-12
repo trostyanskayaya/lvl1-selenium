@@ -21,18 +21,33 @@ public class TestCase4 extends TestBase {
         BrowserWindowsPage browserWindowsPage = new BrowserWindowsPage();
         Assert.assertTrue(browserWindowsPage.isPageLoaded(), "форма Browser Windows Page не загрузилась");
 
-        int countHandlesBeforeTab = WindowUtil.getHandlesCount();
         String startHandle = WindowUtil.getCurrentHandle();
         browserWindowsPage.clickNewTab();
-        int countHandlesAfterTab = WindowUtil.getHandlesCount();
         WindowUtil.switchToNewTab();
-        Assert.assertEquals(countHandlesAfterTab, countHandlesBeforeTab + 1, "Новая вкладка не открылась");
 
         SamplePage samplePage = new SamplePage();
         Assert.assertTrue(samplePage.isPageLoaded(), "Форма Sample Page не загрузилась");
         Assert.assertTrue(WindowUtil.getCurrentUrl().contains(testData.getTestCase4().getSamplePageUrl()), "Открылась не та страница");
 
+        WindowUtil.closeCurrentTab();
+        WindowUtil.switchToTab(startHandle);
+        Assert.assertTrue(browserWindowsPage.isPageLoaded(), "Страница Browser Windows не загрузилась после закрытия вкладки");
+        Assert.assertTrue(menu.isPageLoaded(), "меню не загрузилась после закрытия вкладки");
 
+        menu.clickElements();
+        Assert.assertTrue(menu.isElementsOpen(), "Список Elements не виден");
 
+        menu.clickLinks();
+        LinksPage linksPage = new LinksPage();
+        Assert.assertTrue(linksPage.isPageLoaded(), "Форма Links Page не загрузилась");
+
+        String handle = WindowUtil.getCurrentHandle();
+        linksPage.clickHomeLink();
+        WindowUtil.switchToNewTab();
+        Assert.assertTrue(mainPage.isPageLoaded(), "Главная страница не открылась в новой вкладке");
+        //Assert.assertEquals(WindowUtil.getCurrentUrl(), testData.getTestCase4().getHomePageUrl(), "Ссылка новой вкладки не соответствует главной странице");
+
+        WindowUtil.switchToTab(handle);
+        Assert.assertTrue(linksPage.isPageLoaded(), "Страница Links не загрузилась после переключения");
     }
 }

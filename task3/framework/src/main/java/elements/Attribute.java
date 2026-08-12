@@ -18,4 +18,5 @@ public enum Attribute {
     public String getValue() {
         return attributeName;
     }
+
 }

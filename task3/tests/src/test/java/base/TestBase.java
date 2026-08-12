@@ -28,7 +28,7 @@ public abstract class TestBase {
     @BeforeMethod
     public void setUp(Method method) {
         try {
-            log.info("Начало теста: {}", method.getName());
+            log.info("Начало теста: " + method.getName());
             config = DriverSingleton.getConfig();
             DriverSingleton.getDriver().get(config.getBaseUrl());
         } catch (Exception e) {
@@ -53,7 +53,7 @@ public abstract class TestBase {
                     String path = "screenshots/" + result.getName() + "_" + System.currentTimeMillis() + ".png";
                     Files.createDirectories(Paths.get("screenshots"));
                     Files.write(Paths.get(path), screenshot);
-                    log.error("Скриншот сохранён: {}", path);
+                    log.error("Скриншот сохранен: " + path);
                 } catch (IOException e) {
                     log.error("Не удалось сохранить скриншот", e);
                 }
