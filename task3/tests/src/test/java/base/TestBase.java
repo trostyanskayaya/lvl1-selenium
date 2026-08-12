@@ -69,12 +69,35 @@ public abstract class TestBase {
     @BeforeSuite
     public void beforeSuite() {
         try {
+            log.info("Очищаю лог");
             new java.io.FileWriter("logs/test-run.log", false).close();
-            log.info("Лог очищен");
         } catch (IOException e) {
             log.error("Не удалось очистить лог", e);
         }
+
         try {
+            log.info("Очищаю downloads");
+            Path downloadsDir = Paths.get("downloads");
+            if (Files.exists(downloadsDir)) {
+                Files.walk(downloadsDir)
+                        .filter(Files::isRegularFile)
+                        .forEach(file -> {
+                            try {
+                                Files.delete(file);
+                            } catch (IOException e) {
+                                log.error("Не удалось удалить downloads: {}", file, e);
+                            }
+                        });
+            }
+            log.info("Пересоздаю папку downloads");
+            Files.createDirectories(downloadsDir);
+        } catch (IOException e) {
+            log.error("Не удалось очистить папку downloads", e);
+        }
+
+
+        try {
+            log.info("Очищаю скриншоты");
             Path screenshotsDir = Paths.get("screenshots");
             if (Files.exists(screenshotsDir)) {
                 Files.walk(screenshotsDir)
@@ -87,7 +110,6 @@ public abstract class TestBase {
                             }
                         });
             }
-            log.info("Скриншоты очищены");
         } catch (IOException e) {
             log.error("Не удалось очистить папку скриншотов", e);
         }

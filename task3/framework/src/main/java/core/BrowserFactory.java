@@ -9,6 +9,10 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.nio.file.Paths;
+import java.util.HashMap;
+import java.util.Map;
+
 public class BrowserFactory {
     private static final Logger log = LoggerFactory.getLogger(BrowserFactory.class);
 
@@ -32,6 +36,9 @@ public class BrowserFactory {
         options.addArguments("--start-maximized");
         options.addArguments("--disable-search-engine-choice-screen");
         options.addArguments("--lang=" + config.getLanguage());
+        Map<String, Object> prefs = new HashMap<>();
+        prefs.put("download.default_directory", Paths.get("downloads").toAbsolutePath().toString());
+        options.setExperimentalOption("prefs", prefs);
         return new ChromeDriver(options);
     }
 
@@ -40,6 +47,9 @@ public class BrowserFactory {
         FirefoxOptions options = new FirefoxOptions();
         options.addArguments("-private");
         options.addPreference("intl.accept_languages", config.getLanguage());
+        options.addPreference("browser.download.folderList", 2);
+        options.addPreference("browser.download.dir", Paths.get("downloads").toAbsolutePath().toString());
+        options.addPreference("browser.helperApps.neverAsk.saveToDisk", "application/octet-stream,image/jpeg");
         return new FirefoxDriver(options);
     }
 }
