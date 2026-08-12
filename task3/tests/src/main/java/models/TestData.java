@@ -6,6 +6,12 @@ public class TestData {
     private TestCase1Data testCase1;
     private TestCase2Data testCase2;
     private TestCase3Data testCase3;
+    private TestCase4Data testCase4;
+
+    public void setTestCase1(TestCase1Data testCase1) { this.testCase1 = testCase1; }
+    public void setTestCase2(TestCase2Data testCase2) { this.testCase2 = testCase2; }
+    public void setTestCase3(TestCase3Data testCase3) { this.testCase3 = testCase3; }
+    public void setTestCase4(TestCase4Data testCase4) { this.testCase4 = testCase4; }
 
     public TestCase1Data getTestCase1() {
         return testCase1;
@@ -17,6 +23,10 @@ public class TestData {
 
     public TestCase3Data getTestCase3() {
         return testCase3;
+    }
+
+    public TestCase4Data getTestCase4() {
+        return testCase4;
     }
 
     public static class TestCase1Data {
@@ -47,6 +57,8 @@ public class TestData {
     public static class TestCase3Data {
         private List<User> users;
 
+        public void setUsers(List<User> users) { this.users = users; }
+
         public List<User> getUsers() {
             return users;
         }
@@ -72,6 +84,18 @@ public class TestData {
             public String getDepartment() { return department; }
             public void setDepartment(String department) { this.department = department; }
         }
+
+    }
+
+    public static class TestCase4Data {
+        private String samplePageUrl;
+        private String homePageUrl;
+
+        public String getSamplePageUrl() { return samplePageUrl; }
+        public void setSamplePageUrl(String samplePageUrl) { this.samplePageUrl = samplePageUrl; }
+        public String getHomePageUrl() { return homePageUrl; }
+        public void setHomePageUrl(String homePageUrl) { this.homePageUrl = homePageUrl; }
+
 
     }
 }

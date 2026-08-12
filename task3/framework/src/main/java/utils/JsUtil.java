@@ -4,8 +4,11 @@ import core.DriverSingleton;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.time.Duration;
 
 public class JsUtil {
     private static final Logger log = LoggerFactory.getLogger(JsUtil.class);
@@ -17,5 +20,12 @@ public class JsUtil {
         WebElement element = DriverSingleton.getDriver().findElement(locator);
         ((JavascriptExecutor) DriverSingleton.getDriver())
                 .executeScript(JsReader.read("scroll_into_view.js"), element);
+    }
+
+    public static void waitForPageReady() {
+        new WebDriverWait(DriverSingleton.getDriver(),
+                Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
+                .until(webDriver -> (Boolean) ((JavascriptExecutor) webDriver)
+                        .executeScript(JsReader.read("wait_for_page_ready.js")));
     }
 }

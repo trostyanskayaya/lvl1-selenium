@@ -28,5 +28,9 @@
         "department": "beta"
       }
     ]
+  },
+  "testCase4": {
+    "samplePageUrl": "/sample",
+    "homePageUrl": "demoqa.com"
   }
 }
