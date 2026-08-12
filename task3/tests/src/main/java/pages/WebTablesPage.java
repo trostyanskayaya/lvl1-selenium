@@ -6,6 +6,7 @@ import elements.Button;
 import models.TestData;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import utils.TableUtil;
 
 import java.util.List;
 
@@ -26,20 +27,19 @@ public class WebTablesPage extends BaseForm {
 
     public int getRowsCount() {
         log.info("Ищу количество строк в таблице");
-        return DriverSingleton.getDriver().findElements(ROWS).size();
-    }
-
-    public void deleteLastUser() {
-        log.info("удаляю пользователя");
-        List<WebElement> deleteBtns = DriverSingleton.getDriver().findElements(DELETE_BUTTON);
-        WebElement lastWebElement = deleteBtns.get(deleteBtns.size()-1);
-        String id = lastWebElement.getAttribute(Attribute.ID.getValue());
-        new Button(By.id(id), "Delete Button").click();
+        return TableUtil.getRowsCount(ROWS);
     }
 
     public boolean isNotUserPresent(TestData.TestCase3Data.User user) {
         log.info("проверяю на отсутствие пользователя");
         By newUserRow = By.xpath("//td[text()='" + user.getEmail() + "']");
-        return DriverSingleton.getDriver().findElements(newUserRow).isEmpty();
+        return TableUtil.isCellPresent(newUserRow);
+    }
+
+    public void deleteLastUser() {
+        log.info("удаляю последнего пользователя");
+        WebElement lastWebElement = TableUtil.getLastElement(DELETE_BUTTON);
+        String id = lastWebElement.getAttribute(Attribute.ID.getValue());
+        new Button(By.id(id), "Delete Button").click();
     }
 }
