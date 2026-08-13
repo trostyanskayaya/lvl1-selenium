@@ -19,6 +19,7 @@ import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Comparator;
 
 public abstract class TestBase {
     protected Config config;
@@ -80,12 +81,12 @@ public abstract class TestBase {
             Path downloadsDir = Paths.get("downloads");
             if (Files.exists(downloadsDir)) {
                 Files.walk(downloadsDir)
-                        .filter(Files::isRegularFile)
-                        .forEach(file -> {
+                        .sorted(Comparator.reverseOrder())
+                        .forEach(path -> {
                             try {
-                                Files.delete(file);
+                                Files.delete(path);
                             } catch (IOException e) {
-                                log.error("Не удалось удалить downloads: {}", file, e);
+                                log.error("Не удалось удалить: {}", path, e);
                             }
                         });
             }
@@ -101,12 +102,12 @@ public abstract class TestBase {
             Path screenshotsDir = Paths.get("screenshots");
             if (Files.exists(screenshotsDir)) {
                 Files.walk(screenshotsDir)
-                        .filter(Files::isRegularFile)
-                        .forEach(file -> {
+                        .sorted(Comparator.reverseOrder())
+                        .forEach(path -> {
                             try {
-                                Files.delete(file);
+                                Files.delete(path);
                             } catch (IOException e) {
-                                log.error("Не удалось удалить скриншот: {}", file, e);
+                                log.error("Не удалось удалить: {}", path, e);
                             }
                         });
             }

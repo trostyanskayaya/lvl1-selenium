@@ -5,6 +5,7 @@ import models.TestData;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 import pages.MainPage;
 import pages.Menu;
 import pages.RegistrationForm;
@@ -27,20 +28,23 @@ public class TestCase3 extends TestBase {
         int rows = webTablesPage.getRowsCount();
 
         webTablesPage.clickAdd();
-        RegistrationForm registrationForm = new RegistrationForm();
-        Assert.assertTrue(registrationForm.isPageLoaded(), "Форма регистрации не загрузилась");
+        Assert.assertTrue(webTablesPage.registrationForm.isPageLoaded(), "Форма регистрации не загрузилась");
+        webTablesPage.registrationForm.dataEntryIntoTable(user);
 
-        registrationForm.dataEntryIntoTable(user);
-        registrationForm.clickSubmit();
-        Assert.assertTrue(registrationForm.isClosed(), "Форма регистрации не закрылась");
+        webTablesPage.registrationForm.clickSubmit();
+        SoftAssert softAssert1 = new SoftAssert();
+        softAssert1.assertTrue(webTablesPage.registrationForm.isClosed(), "Форма регистрации не закрылась");
 
-        Assert.assertEquals(webTablesPage.getRowsCount(), rows + 1, "Данные не добавились в таблицу");
-        Assert.assertFalse(webTablesPage.isNotUserPresent(user), "новый пользователь не появился в таблице");
+        softAssert1.assertEquals(webTablesPage.getRowsCount(), rows + 1, "Данные не добавились в таблицу");
+        softAssert1.assertFalse(webTablesPage.isNotUserPresent(user), "новый пользователь не появился в таблице");
         rows = webTablesPage.getRowsCount();
+        softAssert1.assertAll();
 
         webTablesPage.deleteLastUser();
-        Assert.assertEquals(webTablesPage.getRowsCount(), rows - 1, "Данные не удалились из таблицы");
-        Assert.assertTrue(webTablesPage.isNotUserPresent(user), "новый пользователь не удалился из таблицы");
+        SoftAssert softAssert2 = new SoftAssert();
+        softAssert2.assertEquals(webTablesPage.getRowsCount(), rows - 1, "Данные не удалились из таблицы");
+        softAssert2.assertTrue(webTablesPage.isNotUserPresent(user), "новый пользователь не удалился из таблицы");
+        softAssert2.assertAll();
 
     }
 

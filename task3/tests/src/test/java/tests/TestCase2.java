@@ -4,6 +4,7 @@ import base.TestBase;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 import pages.FramesPage;
 import pages.Menu;
 import pages.MainPage;
@@ -21,20 +22,25 @@ public class TestCase2 extends TestBase {
         menu.clickNestedFrames();
 
         NestedFramesPage nestedFramesPage = new NestedFramesPage();
-        Assert.assertTrue(nestedFramesPage.isPageLoaded(), "Форма NestedFramesPage не загрузилась");
+        SoftAssert softAssert1 = new SoftAssert();
+        softAssert1.assertTrue(nestedFramesPage.isPageLoaded(), "Форма NestedFramesPage не загрузилась");
 
         String parentText = nestedFramesPage.getParentFrameText();
-        Assert.assertTrue(parentText.contains(testData.getTestCase2().getParentFrame()), "В родительском фрейме отсутствует текст: " + testData.getTestCase2().getParentFrame());
+        softAssert1.assertTrue(parentText.contains(testData.getTestCase2().getParentFrame()), "В родительском фрейме отсутствует текст: " + testData.getTestCase2().getParentFrame());
 
         String childText = nestedFramesPage.getChildFrameText();
-        Assert.assertTrue(childText.contains(testData.getTestCase2().getChildFrame()), "В дочернем фрейме отсутствует текст: " + testData.getTestCase2().getChildFrame());
+        softAssert1.assertTrue(childText.contains(testData.getTestCase2().getChildFrame()), "В дочернем фрейме отсутствует текст: " + testData.getTestCase2().getChildFrame());
+        softAssert1.assertAll();
 
         menu.clickFrames();
         FramesPage framesPage = new FramesPage();
-        Assert.assertTrue(framesPage.isPageLoaded(), "Форма Frames не загрузилась");
+
+        SoftAssert softAssert2 = new SoftAssert();
+        softAssert2.assertTrue(framesPage.isPageLoaded(), "Форма Frames не загрузилась");
 
         String upperText = framesPage.getUpperFrameText();
         String lowerText = framesPage.getLowerFrameText();
-        Assert.assertEquals(upperText,lowerText, "Надпись из верхнего фрейма не соответствует надписи из нижнего");
+        softAssert2.assertEquals(upperText,lowerText, "Надпись из верхнего фрейма не соответствует надписи из нижнего");
+        softAssert2.assertAll();
     }
 }

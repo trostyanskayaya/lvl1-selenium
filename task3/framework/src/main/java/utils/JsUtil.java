@@ -22,10 +22,27 @@ public class JsUtil {
                 .executeScript(JsReader.read("scroll_into_view.js"), element);
     }
 
+    public static void scrollToEnd() {
+        log.debug("Скроллю до конца страницы");
+        ((JavascriptExecutor) DriverSingleton.getDriver())
+                .executeScript(JsReader.read("scroll_to_end.js"));
+    }
+
+    public static void scrollToCenter(By locator) {
+        WebElement element = DriverSingleton.getDriver().findElement(locator);
+        ((JavascriptExecutor) DriverSingleton.getDriver())
+                .executeScript(JsReader.read("scroll_into_view.js"), element);
+    }
+
     public static void waitForPageReady() {
         new WebDriverWait(DriverSingleton.getDriver(),
                 Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
                 .until(webDriver -> (Boolean) ((JavascriptExecutor) webDriver)
                         .executeScript(JsReader.read("wait_for_page_ready.js")));
+    }
+
+    public static String getElementText(WebElement element) {
+        return (String) ((JavascriptExecutor) DriverSingleton.getDriver())
+                .executeScript(JsReader.read("get_element_text.js"), element);
     }
 }

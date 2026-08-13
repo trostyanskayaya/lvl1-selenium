@@ -7,7 +7,8 @@ public enum Attribute {
     HREF("href"),
     PLACEHOLDER("placeholder"),
     DISABLED("disabled"),
-    ID("id");
+    ID("id"),
+    DOWNLOAD("download");
 
     private final String attributeName;
 

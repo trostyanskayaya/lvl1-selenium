@@ -4,6 +4,7 @@ import base.TestBase;
 import models.TestData;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 import pages.*;
 import utils.WindowUtil;
 
@@ -26,13 +27,17 @@ public class TestCase4 extends TestBase {
         WindowUtil.switchToNewTab();
 
         SamplePage samplePage = new SamplePage();
-        Assert.assertTrue(samplePage.isPageLoaded(), "Форма Sample Page не загрузилась");
-        Assert.assertTrue(WindowUtil.getCurrentUrl().contains(testData.getTestCase4().getSamplePageUrl()), "Открылась не та страница");
+        SoftAssert softAssert1 = new SoftAssert();
+        softAssert1.assertTrue(samplePage.isPageLoaded(), "Форма Sample Page не загрузилась");
+        softAssert1.assertTrue(WindowUtil.getCurrentUrl().contains(testData.getTestCase4().getSamplePageUrl()), "Открылась не та страница");
+        softAssert1.assertAll();
 
         WindowUtil.closeCurrentTab();
         WindowUtil.switchToTab(startHandle);
-        Assert.assertTrue(browserWindowsPage.isPageLoaded(), "Страница Browser Windows не загрузилась после закрытия вкладки");
-        Assert.assertTrue(menu.isPageLoaded(), "меню не загрузилась после закрытия вкладки");
+        SoftAssert softAssert2 = new SoftAssert();
+        softAssert2.assertTrue(browserWindowsPage.isPageLoaded(), "Страница Browser Windows не загрузилась после закрытия вкладки");
+        softAssert2.assertTrue(menu.isPageLoaded(), "меню не загрузилась после закрытия вкладки");
+        softAssert2.assertAll();
 
         menu.clickElements();
         Assert.assertTrue(menu.isElementsOpen(), "Список Elements не виден");
@@ -45,9 +50,8 @@ public class TestCase4 extends TestBase {
         linksPage.clickHomeLink();
         WindowUtil.switchToNewTab();
         Assert.assertTrue(mainPage.isPageLoaded(), "Главная страница не открылась в новой вкладке");
-        //Assert.assertEquals(WindowUtil.getCurrentUrl(), testData.getTestCase4().getHomePageUrl(), "Ссылка новой вкладки не соответствует главной странице");
 
         WindowUtil.switchToTab(handle);
-        Assert.assertTrue(linksPage.isPageLoaded(), "Страница Links не загрузилась после переключения");
+        Assert.assertTrue(linksPage.isPageLoaded(), "Страница Links не загрузилась после переключения на прошлую вкладку");
     }
 }

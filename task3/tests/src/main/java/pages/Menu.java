@@ -6,6 +6,7 @@ import elements.Button;
 import elements.Label;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import utils.JsUtil;
 
 import java.time.Duration;
 
@@ -28,6 +29,8 @@ public class Menu extends BaseForm {
             "Elements");
     private final Button linksItem = new Button(
             By.xpath("//span[text()='Links']"), "Links");
+    private final Button uploadAndDownloadItem = new Button(
+            By.xpath("//a[@href='/upload-download']"), "Upload And Download Item");
 
     public Menu() {
         super(PAGE_LOCATOR, "Menu");
@@ -38,7 +41,7 @@ public class Menu extends BaseForm {
     }
 
     public void clickLinks() {
-        linksItem.click();
+        linksItem.clickWithJS();
     }
 
     public boolean isElementsOpen() {
@@ -49,12 +52,16 @@ public class Menu extends BaseForm {
         return classValue.contains("show");
     }
 
+    public void clickUploadAndDownload() {
+        uploadAndDownloadItem.clickWithJS();
+    }
+
     public void clickAlert() {
         alertsMenuItem.click();
     }
 
     public void clickNestedFrames() {
-        nestedFramesItem.click();    }
+        nestedFramesItem.clickWithJS();    }
 
     public void clickFrames() {
         framesItem.click();

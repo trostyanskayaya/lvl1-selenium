@@ -17,8 +17,10 @@ public class FileUtil {
 
     public static boolean isFileDownloaded(String fileName) {
         File file = Paths.get(DOWNLOADS, fileName).toFile();
+        File tempFile = new File(Paths.get(DOWNLOADS).toFile(),
+                fileName.substring(0, fileName.lastIndexOf('.')) + ".tmp");
         log.info("Проверяю наличие файла: {}", file.getAbsolutePath());
-        return file.exists() && file.length() > 0;
+        return file.exists() && file.length() > 0 && !tempFile.exists();
     }
 
     public static String getDownloadFilePath(String fileName) {

@@ -54,10 +54,10 @@ public abstract class BaseElement {
 
     public void click() {
         log.info("Нажатие на элемент '{}'", name);
-        scrollToElement(locator);
-        new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(timeout))
+        JsUtil.scrollToElement(locator);
+        WebElement element = new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(timeout))
                 .until(ExpectedConditions.elementToBeClickable(locator));
-        findElement().click();
+        element.click();
     }
 
     protected WebElement findElementWithoutClick() {

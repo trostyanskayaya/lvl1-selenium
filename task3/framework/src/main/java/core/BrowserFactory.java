@@ -32,10 +32,13 @@ public class BrowserFactory {
     private static WebDriver createChrome(Config config) {
         log.info("Создаю ChromeDriver, язык: {}", config.getLanguage());
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--incognito");
         options.addArguments("--start-maximized");
         options.addArguments("--disable-search-engine-choice-screen");
         options.addArguments("--lang=" + config.getLanguage());
+
+        String downloadsPath = Paths.get("downloads").toAbsolutePath().toString();
+        log.info("Папка downloads для Chrome: {}", downloadsPath);
+
         Map<String, Object> prefs = new HashMap<>();
         prefs.put("download.default_directory", Paths.get("downloads").toAbsolutePath().toString());
         options.setExperimentalOption("prefs", prefs);

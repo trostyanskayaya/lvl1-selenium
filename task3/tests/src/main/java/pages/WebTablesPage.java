@@ -15,7 +15,7 @@ public class WebTablesPage extends BaseForm {
     private final Button addBtn = new Button(By.id("addNewRecordButton"), "addNewRecordButton");
     private static final By ROWS = By.xpath("//tr");
     private static final By DELETE_BUTTON = By.xpath("//span[contains(@id,'delete-record')]");
-
+    public final RegistrationForm registrationForm = new RegistrationForm();
 
     public WebTablesPage() {
         super(PAGE_LOCATOR, "Web Tables Page");
