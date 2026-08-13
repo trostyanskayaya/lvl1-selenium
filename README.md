@@ -1,25 +1,110 @@
 # e.trostyanskaya
-## Автоматизация тестирования — Курсовые задания
+# task3
 
-Репозиторий содержит решения задач по автоматизации тестирования на Java с использованием Selenium WebDriver.
+## Задание 3 - Framework. Selenium WebDriver. Tools QA
+Тестирование сайта [DemoQA](https://demoqa.com/)
 
-## 📂 Структура
+## Технологии
 
-Каждое задание выполнено в **отдельной ветке** и имеет собственный `README.md` с полной инструкцией по установке и запуску.
+- Java 21
+- Maven 3.8+
+- Selenium 4.46.0
+- TestNG 7.10.2
+- Jackson 2.17.1
+- SLF4J + Logback
 
-### Как работать с заданиями:
+## Структура проекта
+Проект состоит из двух Maven-модулей: **framework** и **tests**.
 
-1. Перейдите в нужную ветку:
-   ```bash
-   git checkout task1
-2. Откройте README.md в корне этой ветки — там полная инструкция с нуля.
-3. Следуйте шагам установки и запуска.
-   
-### 🔧 Общие технологии
-Java 21 (LTS)
+**framework** - фреймворк, не зависит от конкретного сайта:
+- `core` - BrowserFactory, DriverSingleton
+- `elements` - BaseElement, Button, Label, TextField, Attribute
+- `pages` - BaseForm
+- `models` - Config
+- `utils` - AlertUtil, FileUtil, FrameUtil, JsUtil, JsonReader, JsReader, RandomUtil, StringsUtil, TableUtil, WindowUtil
+- `resources/js` - JS-скрипты: click, get_element_text, scroll_into_view, scroll_to_end, wait_for_page_ready
 
-Maven 3.8+
+**tests** - тесты и Page Object классы для demoqa:
+- `pages` - AlertsPage, BrowserWindowsPage, FramesPage, LinksPage, MainPage, Menu, NestedFramesPage, RegistrationForm, SamplePage, UploadAndDownloadPage, WebTablesPage
+- `models` - TestData
+- `base` - TestBase
+- `tests` - TestCase1, TestCase2, TestCase3, TestCase4, TestCase7
+- `resources` - config.json, testdata.json, logback.xml
 
-Selenium 4.46.0
-   
-Google Chrome (актуальная версия)
+
+## Предварительные требования
+
+Установите следующие инструменты:
+
+**Java 21:**
+```bash
+java -version
+```
+
+**Maven 3.8+:**
+```bash
+mvn -version
+```
+
+**Google Chrome** или **Firefox** актуальной версии.
+
+## Установка и запуск
+
+**1. Клонировать репозиторий и перейти в ветку:**
+```bash
+git clone https://github.com/tquality-education-lvl1/e.trostyanskaya.git
+git checkout task3
+cd task3
+```
+
+**2. Собрать проект:**
+```bash
+mvn clean install -DskipTests
+```
+
+**3. Запустить все тесты в Chrome (по умолчанию):**
+```bash
+mvn test -pl demoqa
+```
+
+**4. Запустить тесты в Firefox:**
+```bash
+mvn test -pl demoqa -Dbrowser=firefox
+```
+
+**5. Запустить конкретный тест (например первый):**
+```bash
+mvn test -pl demoqa -Dtest=TestCase1
+```
+
+## Конфигурация
+
+Файл `framework/src/main/resources/config.json`:
+
+```json
+{
+  "browser": "chrome",
+  "baseUrl": "https://demoqa.com/",
+  "timeout": 10,
+  "language": "en"
+}
+```
+
+Браузер можно переопределить через системное свойство `-Dbrowser=firefox` без изменения файла.
+
+## Тест-кейсы
+Test case 1. Alerts (обязательный)
+
+Test case 2. Iframe (обязательный)
+
+Test case 3. Tables (обязательный)
+
+Test case 4. Handles (обязательный)
+
+Test case 7. Files. Uploading and downloading
+
+## Результаты запуска
+
+- **Логи:** `demoqa/logs/`
+- **Скриншоты при падении:** `demoqa/screenshots/`
+- **Скачанные файлы:** `demoqa/downloads/`

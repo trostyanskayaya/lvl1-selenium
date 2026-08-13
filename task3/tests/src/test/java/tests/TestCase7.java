@@ -24,7 +24,6 @@ public class TestCase7 extends TestBase {
         UploadAndDownloadPage uploadAndDownloadPage = new UploadAndDownloadPage();
         Assert.assertTrue(uploadAndDownloadPage.isPageLoaded(), "Форма UploadAndDownloadPage не загрузилось");
         String downloadFileName = uploadAndDownloadPage.getFileName();
-        //JsUtil.scrollToEnd();
 
         uploadAndDownloadPage.clickDownload();
         FileUtil.waitForDownload(downloadFileName);
