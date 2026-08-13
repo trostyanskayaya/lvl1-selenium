@@ -54,10 +54,17 @@ public abstract class BaseElement {
 
     public void click() {
         log.info("Нажатие на элемент '{}'", name);
-        JsUtil.scrollToElement(locator);
         WebElement element = new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(timeout))
+                .until(ExpectedConditions.presenceOfElementLocated(locator));
+        JsUtil.scrollToCenter(element);
+        new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(timeout))
                 .until(ExpectedConditions.elementToBeClickable(locator));
         element.click();
+    }
+
+    public void clickWithJS() {
+        log.info("JS-клик по элементу '{}'", name);
+        JsUtil.clickWithJs(locator);
     }
 
     protected WebElement findElementWithoutClick() {
@@ -76,13 +83,6 @@ public abstract class BaseElement {
 
     public String getAttribute(Attribute attribute) {
         return findElement().getAttribute(attribute.getValue());
-    }
-
-    public void clickWithJS() {
-        log.info("JS-клик по элементу '{}'", name);
-        WebElement element = DriverSingleton.getDriver().findElement(locator);
-        ((JavascriptExecutor) DriverSingleton.getDriver())
-                .executeScript(JsReader.read("click.js"), element);
     }
 
     public boolean isDisplayed() {

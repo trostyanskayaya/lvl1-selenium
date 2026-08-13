@@ -46,6 +46,10 @@ public class FrameUtil {
         DriverSingleton.getDriver().switchTo().frame(frame);
         new WebDriverWait(DriverSingleton.getDriver(),
                 Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
-                .until(ExpectedConditions.presenceOfElementLocated(By.tagName("body")));
+                .until(driver -> {
+                    String text = (String) ((JavascriptExecutor) driver)
+                            .executeScript(JsReader.read("get_body_text.js"));
+                    return text != null && !text.isEmpty();
+                });
     }
 }

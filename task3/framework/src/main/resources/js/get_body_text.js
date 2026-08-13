@@ -1,0 +1,1 @@
+return document.body.textContent.trim();
