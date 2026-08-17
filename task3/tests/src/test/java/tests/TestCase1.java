@@ -15,15 +15,15 @@ public class TestCase1 extends TestBase {
     @Test
     public void testAlerts() {
         MainPage mainPage = new MainPage();
-        Assert.assertTrue(mainPage.isPageLoaded(), "Главная страница не загрузилась");
+        Assert.assertTrue(mainPage.isPageLoaded(), mainPage.getName() + " форма не загрузилась");
         mainPage.clickAlertFrameWindow();
 
         Menu menu = new Menu();
-        Assert.assertTrue(menu.isPageLoaded(), "Меню не загрузилось");
+        Assert.assertTrue(menu.isPageLoaded(), menu.getName() + " форма не загрузилась");
         menu.clickAlert();
 
         AlertsPage alertsPage = new AlertsPage();
-        Assert.assertTrue(alertsPage.isPageLoaded(), "Форма Alerts Page не загрузилась");
+        Assert.assertTrue(alertsPage.isPageLoaded(), alertsPage.getName() + " форма не загрузилась");
 
         alertsPage.clickAlertBtn();
         Assert.assertEquals(AlertUtil.getText(), testData.getTestCase1().getAlertText(), "Текст алерта не соответствует заданному.");

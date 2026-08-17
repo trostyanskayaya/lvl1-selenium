@@ -22,6 +22,10 @@ public abstract class BaseForm {
         log.info("загружаю страницу (форму): {}", pageName);
     }
 
+    public String getName() {
+        return pageName;
+    }
+
     public boolean isPageLoaded() {
         try {
             new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(timeout))
@@ -32,8 +36,4 @@ public abstract class BaseForm {
             return false;
         }
     }
-
-
-
-
 }

@@ -12,15 +12,15 @@ public class TestCase4 extends TestBase {
     @Test
     public void testHandles() {
         MainPage mainPage = new MainPage();
-        Assert.assertTrue(mainPage.isPageLoaded(), "главная страница не загрузилась");
+        Assert.assertTrue(mainPage.isPageLoaded(), mainPage.getName() + " форма не загрузилась");
         mainPage.clickAlertFrameWindow();
 
         Menu menu = new Menu();
-        Assert.assertTrue(menu.isPageLoaded(), "Меню не загрузилось");
+        Assert.assertTrue(menu.isPageLoaded(), menu.getName() + " форма не загрузилась");
         menu.clickBrowserWindows();
 
         BrowserWindowsPage browserWindowsPage = new BrowserWindowsPage();
-        Assert.assertTrue(browserWindowsPage.isPageLoaded(), "форма Browser Windows Page не загрузилась");
+        Assert.assertTrue(browserWindowsPage.isPageLoaded(), browserWindowsPage.getName() + " форма не загрузилась");
 
         String startHandle = WindowUtil.getCurrentHandle();
         browserWindowsPage.clickNewTab();
@@ -28,15 +28,15 @@ public class TestCase4 extends TestBase {
 
         SamplePage samplePage = new SamplePage();
         SoftAssert softAssert1 = new SoftAssert();
-        softAssert1.assertTrue(samplePage.isPageLoaded(), "Форма Sample Page не загрузилась");
+        softAssert1.assertTrue(samplePage.isPageLoaded(), samplePage.getName() + " форма не загрузилась");
         softAssert1.assertTrue(WindowUtil.getCurrentUrl().contains(testData.getTestCase4().getSamplePageUrl()), "Открылась не та страница");
         softAssert1.assertAll();
 
         WindowUtil.closeCurrentTab();
         WindowUtil.switchToTab(startHandle);
         SoftAssert softAssert2 = new SoftAssert();
-        softAssert2.assertTrue(browserWindowsPage.isPageLoaded(), "Страница Browser Windows не загрузилась после закрытия вкладки");
-        softAssert2.assertTrue(menu.isPageLoaded(), "меню не загрузилась после закрытия вкладки");
+        softAssert2.assertTrue(browserWindowsPage.isPageLoaded(), browserWindowsPage.getName() + " форма не загрузилась после закрытия вкладки");
+        softAssert2.assertTrue(menu.isPageLoaded(), menu.getName() + " форма не загрузилась после закрытия вкладки");
         softAssert2.assertAll();
 
         menu.clickElements();
@@ -44,7 +44,7 @@ public class TestCase4 extends TestBase {
 
         menu.clickLinks();
         LinksPage linksPage = new LinksPage();
-        Assert.assertTrue(linksPage.isPageLoaded(), "Форма Links Page не загрузилась");
+        Assert.assertTrue(linksPage.isPageLoaded(), linksPage.getName() + " форма не загрузилась");
 
         String handle = WindowUtil.getCurrentHandle();
         linksPage.clickHomeLink();
@@ -52,6 +52,6 @@ public class TestCase4 extends TestBase {
         Assert.assertTrue(mainPage.isPageLoaded(), "Главная страница не открылась в новой вкладке");
 
         WindowUtil.switchToTab(handle);
-        Assert.assertTrue(linksPage.isPageLoaded(), "Страница Links не загрузилась после переключения на прошлую вкладку");
+        Assert.assertTrue(linksPage.isPageLoaded(), linksPage.getName() + " форма не загрузилась после переключения на прошлую вкладку");
     }
 }

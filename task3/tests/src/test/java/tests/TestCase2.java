@@ -14,16 +14,16 @@ public class TestCase2 extends TestBase {
     @Test
     public void testIframe() {
         MainPage mainPage = new MainPage();
-        Assert.assertTrue(mainPage.isPageLoaded(), "главная страница не загрузилась");
+        Assert.assertTrue(mainPage.isPageLoaded(), mainPage.getName() + " форма не загрузилась");
         mainPage.clickAlertFrameWindow();
 
         Menu menu = new Menu();
-        Assert.assertTrue(menu.isPageLoaded(), "Боковое меню не загрузилось");
+        Assert.assertTrue(menu.isPageLoaded(), menu.getName() + " форма не загрузилась");
         menu.clickNestedFrames();
 
         NestedFramesPage nestedFramesPage = new NestedFramesPage();
         SoftAssert softAssert1 = new SoftAssert();
-        softAssert1.assertTrue(nestedFramesPage.isPageLoaded(), "Форма NestedFramesPage не загрузилась");
+        softAssert1.assertTrue(nestedFramesPage.isPageLoaded(), nestedFramesPage.getName()+ " форма не загрузилась");
 
         String parentText = nestedFramesPage.getParentFrameText();
         softAssert1.assertTrue(parentText.contains(testData.getTestCase2().getParentFrame()), "В родительском фрейме отсутствует текст: " + testData.getTestCase2().getParentFrame());
@@ -36,7 +36,7 @@ public class TestCase2 extends TestBase {
         FramesPage framesPage = new FramesPage();
 
         SoftAssert softAssert2 = new SoftAssert();
-        softAssert2.assertTrue(framesPage.isPageLoaded(), "Форма Frames не загрузилась");
+        softAssert2.assertTrue(framesPage.isPageLoaded(), framesPage.getName() + " форма не загрузилась");
 
         String upperText = framesPage.getUpperFrameText();
         String lowerText = framesPage.getLowerFrameText();

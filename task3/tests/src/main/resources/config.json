@@ -2,5 +2,14 @@
   "baseUrl": "https://demoqa.com/",
   "browser": "chrome",
   "timeout": 3,
-  "language": "en"
+  "language": "en",
+  "downloadsPath": "downloads",
+  "chromeArguments": [
+    "--start-maximized",
+    "--disable-search-engine-choice-screen",
+    "--lang=en"
+  ],
+  "firefoxArguments": [
+    "-private"
+  ]
 }

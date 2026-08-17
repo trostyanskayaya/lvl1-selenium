@@ -14,15 +14,15 @@ public class TestCase7 extends TestBase {
     @Test
     public void testFiles() {
         MainPage mainPage = new MainPage();
-        Assert.assertTrue(mainPage.isPageLoaded(), "Главная страница не загрузилась");
+        Assert.assertTrue(mainPage.isPageLoaded(), mainPage.getName() + " форма не загрузилась");
         mainPage.clickElements();
 
         Menu menu = new Menu();
-        Assert.assertTrue(menu.isPageLoaded(), "Меню не загрузилось");
+        Assert.assertTrue(menu.isPageLoaded(), menu.getName() + " форма не загрузилась");
         menu.clickUploadAndDownload();
 
         UploadAndDownloadPage uploadAndDownloadPage = new UploadAndDownloadPage();
-        Assert.assertTrue(uploadAndDownloadPage.isPageLoaded(), "Форма UploadAndDownloadPage не загрузилось");
+        Assert.assertTrue(uploadAndDownloadPage.isPageLoaded(), uploadAndDownloadPage.getName() + " форма не загрузилась");
         String downloadFileName = uploadAndDownloadPage.getFileName();
 
         uploadAndDownloadPage.clickDownload();

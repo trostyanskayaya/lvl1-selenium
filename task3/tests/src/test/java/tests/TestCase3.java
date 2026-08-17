@@ -16,19 +16,19 @@ public class TestCase3 extends TestBase {
     @Test(dataProvider = "userData")
     public static void testTables(TestData.TestCase3Data.User user) {
         MainPage mainPage = new MainPage();
-        Assert.assertTrue(mainPage.isPageLoaded(), "главная страница не загрузилась");
+        Assert.assertTrue(mainPage.isPageLoaded(),  mainPage.getName() + " форма не загрузилась");
         mainPage.clickElements();
 
         Menu menu = new Menu();
-        Assert.assertTrue(menu.isPageLoaded(), "Меню не загрузилось");
+        Assert.assertTrue(menu.isPageLoaded(), menu.getName() + " форма не загрузилась");
 
         menu.clickWebTables();
         WebTablesPage webTablesPage = new WebTablesPage();
-        Assert.assertTrue(webTablesPage.isPageLoaded(), "Форма WebTables не загрузилась");
+        Assert.assertTrue(webTablesPage.isPageLoaded(), webTablesPage.getName() + " форма не загрузилась");
         int rows = webTablesPage.getRowsCount();
 
         webTablesPage.clickAdd();
-        Assert.assertTrue(webTablesPage.registrationForm.isPageLoaded(), "Форма регистрации не загрузилась");
+        Assert.assertTrue(webTablesPage.registrationForm.isPageLoaded(), webTablesPage.registrationForm.getName() + " форма не загрузилась");
         webTablesPage.registrationForm.dataEntryIntoTable(user);
 
         webTablesPage.registrationForm.clickSubmit();

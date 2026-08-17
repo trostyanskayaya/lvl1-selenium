@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
+import java.util.List;
 
 public class FrameUtil {
     private static final Logger log = LoggerFactory.getLogger(FrameUtil.class);
@@ -28,7 +29,18 @@ public class FrameUtil {
 
     public static void switchToFrame(int index) {
         log.info("Переключаюсь на фрейм по индексу '{}'", index);
-        DriverSingleton.getDriver().switchTo().frame(index);
+        if (isThereIndex(index)) {
+            DriverSingleton.getDriver().switchTo().frame(index);
+        }
+    }
+
+    private static boolean isThereIndex(int index) {
+        List<WebElement> frames = DriverSingleton.getDriver().findElements(By.tagName("iframe"));
+        if (index >= frames.size()) {
+            throw new IllegalArgumentException("Фрейм с индексом " + index + " не существует. фреймов: всего " + frames.size());
+        } else {
+            return true;
+        }
     }
 
     public static void switchToFrame(String name) {
