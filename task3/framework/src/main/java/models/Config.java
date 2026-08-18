@@ -1,6 +1,7 @@
 package models;
 
 import java.util.List;
+import java.util.Map;
 
 public class Config {
     private String baseUrl;
@@ -12,6 +13,16 @@ public class Config {
     private String downloadsPath;
     private List<String> chromeArguments;
     private List<String> firefoxArguments;
+    private Map<String, String> firefoxPreferences;
+    private Map<String, String> chromePreferences;
+
+    public Map<String, String> getFirefoxPreferences() {
+        return firefoxPreferences;
+    }
+
+    public Map<String, String> getChromePreferences() {
+        return chromePreferences;
+    }
 
     public String getBaseUrl() {
         return baseUrl;

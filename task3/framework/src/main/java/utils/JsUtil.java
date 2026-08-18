@@ -24,7 +24,7 @@ public class JsUtil {
     }
 
     public static void scrollToCenter(WebElement element) {
-        log.debug("Скроллю к элементу в центр");
+        log.debug("Листаю к элементу в центр");
         ((JavascriptExecutor) DriverSingleton.getDriver())
                 .executeScript(JsReader.read("scroll_into_view.js"), element);
     }

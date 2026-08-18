@@ -36,12 +36,7 @@ public class BrowserFactory {
             options.addArguments(argument);
         }
 
-        String downloadsPath = PathUtil.resolve(config.getDownloadsPath());
-        log.info("Папка downloads для Chrome: {}", downloadsPath);
-
-        Map<String, Object> prefs = new HashMap<>();
-        prefs.put("download.default_directory", downloadsPath);
-        options.setExperimentalOption("prefs", prefs);
+        options.setExperimentalOption("prefs", addPrefs(config.getChromePreferences()));
         return new ChromeDriver(options);
     }
 
@@ -51,10 +46,24 @@ public class BrowserFactory {
         for (String argument : config.getFirefoxArguments()) {
             options.addArguments(argument);
         }
-        options.addPreference("intl.accept_languages", config.getLanguage());
-        options.addPreference("browser.download.folderList", 2);
-        options.addPreference("browser.download.dir", PathUtil.resolve(config.getDownloadsPath()));
-        options.addPreference("browser.helperApps.neverAsk.saveToDisk", "application/octet-stream,image/jpeg");
+
+        addPrefs(config.getFirefoxPreferences()).forEach(options::addPreference);
         return new FirefoxDriver(options);
+    }
+
+    private static Map<String, Object> addPrefs(Map<String, String> prefs) {
+        Map<String, Object> result = new HashMap<>();
+        prefs.forEach((key, value) -> {
+            try {
+                result.put(key, Integer.parseInt(value));
+            } catch (NumberFormatException e) {
+                if (key.contains("dir")) {
+                    result.put(key, PathUtil.resolve(value));
+                } else {
+                    result.put(key, value);
+                }
+            }
+        });
+        return result;
     }
 }

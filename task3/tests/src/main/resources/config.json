@@ -5,12 +5,20 @@
   "downloadTimeout": 30,
   "pageLoadTimeout": 15,
   "language": "en",
-  "downloadsPath": "downloads",
   "chromeArguments": [
     "--disable-search-engine-choice-screen",
     "--accept-lang=en"
   ],
   "firefoxArguments": [
     "-private"
-  ]
+  ],
+  "firefoxPreferences": {
+    "intl.accept_languages": "en",
+    "browser.download.folderList": "2",
+    "browser.download.dir": "downloads",
+    "browser.helperApps.neverAsk.saveToDisk": "application/octet-stream,image/jpeg"
+  },
+  "chromePreferences": {
+    "download.default_directory": "downloads"
+  }
 }

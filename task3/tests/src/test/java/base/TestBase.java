@@ -59,8 +59,8 @@ public abstract class TestBase {
                         result.getStatus() == ITestResult.SUCCESS ? "PASSED" : "SKIPPED");
             }
         } finally {
-            MDC.clear();
             DriverSingleton.closeDriver();
+            MDC.clear();
         }
     }
 

@@ -22,6 +22,7 @@ public class NestedFramesPage extends BaseForm {
 
     public String getChildFrameText() {
         FrameUtil.switchToFrame(By.tagName("iframe"));
+        log.info("Переключаюсь на дочерний фрейм");
         FrameUtil.switchToFrame(0);
         Label childLabel = new Label(By.tagName("p"), "Child Frame Text");
         String childText = childLabel.getText();
