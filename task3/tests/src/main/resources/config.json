@@ -1,13 +1,14 @@
 {
   "baseUrl": "https://demoqa.com/",
-  "browser": "chrome",
-  "timeout": 3,
+  "browser": "firefox",
+  "timeout": 5,
+  "downloadTimeout": 30,
+  "pageLoadTimeout": 15,
   "language": "en",
   "downloadsPath": "downloads",
   "chromeArguments": [
-    "--start-maximized",
     "--disable-search-engine-choice-screen",
-    "--lang=en"
+    "--accept-lang=en"
   ],
   "firefoxArguments": [
     "-private"

@@ -8,6 +8,8 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import utils.FileUtil;
+import utils.PathUtil;
 
 import java.nio.file.Paths;
 import java.util.HashMap;
@@ -36,11 +38,11 @@ public class BrowserFactory {
             options.addArguments(argument);
         }
 
-        String downloadsPath = Paths.get(config.getDownloadsPath()).toAbsolutePath().toString();
+        String downloadsPath = PathUtil.resolve(config.getDownloadsPath());
         log.info("Папка downloads для Chrome: {}", downloadsPath);
 
         Map<String, Object> prefs = new HashMap<>();
-        prefs.put("download.default_directory", Paths.get("downloads").toAbsolutePath().toString());
+        prefs.put("download.default_directory", downloadsPath);
         options.setExperimentalOption("prefs", prefs);
         return new ChromeDriver(options);
     }
@@ -53,7 +55,7 @@ public class BrowserFactory {
         }
         options.addPreference("intl.accept_languages", config.getLanguage());
         options.addPreference("browser.download.folderList", 2);
-        options.addPreference("browser.download.dir", Paths.get("downloads").toAbsolutePath().toString());
+        options.addPreference("browser.download.dir", PathUtil.resolve(config.getDownloadsPath()));
         options.addPreference("browser.helperApps.neverAsk.saveToDisk", "application/octet-stream,image/jpeg");
         return new FirefoxDriver(options);
     }

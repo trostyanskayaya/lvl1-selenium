@@ -25,7 +25,8 @@ public class NestedFramesPage extends BaseForm {
     public String getChildFrameText() {
         FrameUtil.switchToFrame(By.tagName("iframe"));
         FrameUtil.switchToFrame(0);
-        String childText = DriverSingleton.getDriver().findElement(By.tagName("p")).getText().trim();
+        Label childLabel = new Label(By.tagName("p"), "Child Frame Text");
+        String childText = childLabel.getText();
         log.info("Текст дочернего фрейма: '{}'", childText);
         FrameUtil.switchToDefaultContent();
         return childText;

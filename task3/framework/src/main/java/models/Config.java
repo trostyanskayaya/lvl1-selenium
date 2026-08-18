@@ -7,6 +7,8 @@ public class Config {
     private String baseUrl;
     private String browser;
     private int timeout;
+    private int downloadTimeout;
+    private int pageLoadTimeout;
     private String language;
     private String downloadsPath;
     private List<String> chromeArguments;
@@ -24,8 +26,20 @@ public class Config {
         return chromeArguments;
     }
 
+    public int getDownloadTimeout() {
+        return downloadTimeout;
+    }
+
+    public int getPageLoadTimeout() {
+        return pageLoadTimeout;
+    }
+
     public String getBrowser() {
         return browser;
+    }
+
+    public void setBrowser(String browser) {
+        this.browser = browser;
     }
 
     public int getTimeout() {

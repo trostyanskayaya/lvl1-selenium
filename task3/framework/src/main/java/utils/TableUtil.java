@@ -19,7 +19,7 @@ public class TableUtil {
     }
 
     public static boolean isCellPresent(By cellLocator) {
-        return DriverSingleton.getDriver().findElements(cellLocator).isEmpty();
+        return !DriverSingleton.getDriver().findElements(cellLocator).isEmpty();
     }
 
     public static WebElement getLastElement(By locator) {

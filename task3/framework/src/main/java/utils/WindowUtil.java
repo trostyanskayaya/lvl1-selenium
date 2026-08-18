@@ -1,9 +1,12 @@
 package utils;
 
 import core.DriverSingleton;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Set;
 
@@ -24,10 +27,12 @@ public class WindowUtil {
         return DriverSingleton.getDriver().getWindowHandles();
     }
 
-    public static void switchToNewTab() {
+    public static void switchToNewTab(String currentHandle, int countBeforeClick) {
         log.info("Переключаюсь на новую вкладку");
+        WaitUtil.waitFor(ExpectedConditions.numberOfWindowsToBe(countBeforeClick + 1),
+                "появление новой вкладки");
         Set<String> handles = getHandles();
-        handles.remove(getCurrentHandle());
+        handles.remove(currentHandle);
         DriverSingleton.getDriver().switchTo().window(handles.iterator().next());
         JsUtil.waitForPageReady();
     }

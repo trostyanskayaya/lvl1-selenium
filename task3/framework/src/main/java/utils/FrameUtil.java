@@ -46,22 +46,19 @@ public class FrameUtil {
     public static void switchToFrame(String name) {
         log.info("Переключаюсь на фрейм '{}'", name);
         DriverSingleton.getDriver().switchTo().frame(name);
-        new WebDriverWait(DriverSingleton.getDriver(),
-                Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
-                .until(webDriver -> ((JavascriptExecutor) webDriver)
-                        .executeScript("return document.readyState").equals("complete"));
+        WaitUtil.waitFor(webDriver -> ((JavascriptExecutor) webDriver)
+                .executeScript("return document.readyState").equals("complete"),
+                "загрузка фрейма " + name);
     }
 
     public static void switchToFrame(By locator) {
         log.info("Переключаюсь на фрейм по локатору: {}", locator);
-        WebElement frame = DriverSingleton.getDriver().findElement(locator);
-        DriverSingleton.getDriver().switchTo().frame(frame);
-        new WebDriverWait(DriverSingleton.getDriver(),
-                Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
-                .until(driver -> {
-                    String text = (String) ((JavascriptExecutor) driver)
-                            .executeScript(JsReader.read("get_body_text.js"));
-                    return text != null && !text.isEmpty();
-                });
+        WaitUtil.waitFor(ExpectedConditions.frameToBeAvailableAndSwitchToIt(locator),
+                "появления и переключения на фрейм " + locator);
+        WaitUtil.waitFor(driver -> {
+            String text = (String) ((JavascriptExecutor) driver)
+                    .executeScript(JsReader.read("get_body_text.js"));
+            return text != null && !text.isEmpty();
+        }, "загрузка текста фрейма");
     }
 }

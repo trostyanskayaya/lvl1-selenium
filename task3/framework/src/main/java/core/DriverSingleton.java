@@ -7,14 +7,14 @@ import org.slf4j.LoggerFactory;
 import utils.JsonReader;
 
 public class DriverSingleton {
-    private static WebDriver driver;
+    private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
     private static Config config;
     private static final Logger log = LoggerFactory.getLogger(DriverSingleton.class);
 
     private DriverSingleton() {
     }
 
-    private static Config loadConfig() {
+    private static synchronized Config loadConfig() {
         if (config == null) {
             log.info("Загружаю конфиг");
             config = JsonReader.readJson("config.json", Config.class);
@@ -24,12 +24,16 @@ public class DriverSingleton {
     }
 
     public static WebDriver getDriver() {
-        if (driver == null) {
+        if (driverThreadLocal.get() == null) {
             Config cfg = loadConfig();
-            driver = BrowserFactory.createDriver(cfg);
+            String browser = System.getProperty("browser", cfg.getBrowser());
+            cfg.setBrowser(browser);
+            WebDriver driver = BrowserFactory.createDriver(cfg);
+            driver.manage().window().maximize();
+            driverThreadLocal.set(driver);
             log.info("Драйвер запущен");
         }
-        return driver;
+        return driverThreadLocal.get();
     }
 
     public static Config getConfig() {
@@ -37,14 +41,14 @@ public class DriverSingleton {
     }
 
     public static void closeDriver() {
-        if (driver != null) {
+        if (driverThreadLocal.get() != null) {
             try {
                 log.info("Закрываю драйвер");
-                driver.quit();
+                driverThreadLocal.get().quit();
             } catch (Exception e) {
                 log.error("Ошибка при закрытии драйвера", e);
             } finally {
-                driver = null;
+                driverThreadLocal.remove();
                 config = null;
             }
         }

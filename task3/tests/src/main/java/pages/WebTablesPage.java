@@ -13,12 +13,15 @@ import java.util.List;
 public class WebTablesPage extends BaseForm {
     private static final By PAGE_LOCATOR = By.xpath("//*[@class='text-center' and text()='Web Tables']");
     private final Button addBtn = new Button(By.id("addNewRecordButton"), "addNewRecordButton");
-    private static final By ROWS = By.xpath("//tr");
-    private static final By DELETE_BUTTON = By.xpath("//span[contains(@id,'delete-record')]");
-    public final RegistrationForm registrationForm = new RegistrationForm();
+    private static final By ROWS = By.xpath("//tbody//tr");
+    private final RegistrationForm registrationForm = new RegistrationForm();
 
     public WebTablesPage() {
         super(PAGE_LOCATOR, "Web Tables Page");
+    }
+
+    public RegistrationForm getRegistrationForm() {
+        return registrationForm;
     }
 
     public void clickAdd() {
@@ -30,16 +33,15 @@ public class WebTablesPage extends BaseForm {
         return TableUtil.getRowsCount(ROWS);
     }
 
-    public boolean isNotUserPresent(TestData.TestCase3Data.User user) {
-        log.info("проверяю на отсутствие пользователя");
+    public boolean isUserPresent(TestData.TestCase3Data.User user) {
+        log.info("проверяю наличие пользователя");
         By newUserRow = By.xpath("//td[text()='" + user.getEmail() + "']");
         return TableUtil.isCellPresent(newUserRow);
     }
 
-    public void deleteLastUser() {
-        log.info("удаляю последнего пользователя");
-        WebElement lastWebElement = TableUtil.getLastElement(DELETE_BUTTON);
-        String id = lastWebElement.getAttribute(Attribute.ID.getValue());
-        new Button(By.id(id), "Delete Button").click();
+    public void deleteUser(TestData.TestCase3Data.User user) {
+        log.info("удаляю пользователя с почтой: '{}'", user.getEmail());
+        new Button(By.xpath("//tr[td[text()='" + user.getEmail() + "']]//span[contains(@id,'delete-record')]"),
+                "Delete Button").click();
     }
 }

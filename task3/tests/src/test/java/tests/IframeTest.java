@@ -10,17 +10,21 @@ import pages.Menu;
 import pages.MainPage;
 import pages.NestedFramesPage;
 
-public class TestCase2 extends TestBase {
+public class IframeTest extends TestBase {
     @Test
-    public void testIframe() {
+    public void testTextsOfIframesMustMatch() {
+        log.info("1. Открываю главную страницу");
         MainPage mainPage = new MainPage();
         Assert.assertTrue(mainPage.isPageLoaded(), mainPage.getName() + " форма не загрузилась");
+        log.info("2. Нажимаю на Alerts, Frame & Windows");
         mainPage.clickAlertFrameWindow();
 
         Menu menu = new Menu();
         Assert.assertTrue(menu.isPageLoaded(), menu.getName() + " форма не загрузилась");
+        log.info("3. Нажимаю на пункт меню Nested Frames");
         menu.clickNestedFrames();
 
+        log.info("4. Проверяю текст в родительском и дочернем фреймах");
         NestedFramesPage nestedFramesPage = new NestedFramesPage();
         SoftAssert softAssert1 = new SoftAssert();
         softAssert1.assertTrue(nestedFramesPage.isPageLoaded(), nestedFramesPage.getName()+ " форма не загрузилась");
@@ -32,7 +36,10 @@ public class TestCase2 extends TestBase {
         softAssert1.assertTrue(childText.contains(testData.getTestCase2().getChildFrame()), "В дочернем фрейме отсутствует текст: " + testData.getTestCase2().getChildFrame());
         softAssert1.assertAll();
 
+        log.info("5. Нажимаю на пункт меню Frames");
         menu.clickFrames();
+
+        log.info("6. Проверяю что текст верхнего и нижнего фреймов совпадает");
         FramesPage framesPage = new FramesPage();
 
         SoftAssert softAssert2 = new SoftAssert();

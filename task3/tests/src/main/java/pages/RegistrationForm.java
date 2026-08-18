@@ -10,6 +10,7 @@ import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import utils.WaitUtil;
 
 import java.time.Duration;
 import java.util.List;
@@ -44,8 +45,7 @@ public class RegistrationForm extends  BaseForm {
     public boolean isClosed() {
         log.info("проверяю закрыта ли форма");
         try {
-            new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
-                    .until(ExpectedConditions.invisibilityOfElementLocated(PAGE_LOCATOR));
+            WaitUtil.waitFor(ExpectedConditions.invisibilityOfElementLocated(PAGE_LOCATOR), "закрытие формы регистрации");
             return true;
         } catch (TimeoutException e) {
             return false;

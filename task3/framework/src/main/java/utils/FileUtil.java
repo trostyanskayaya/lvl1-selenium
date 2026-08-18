@@ -1,17 +1,14 @@
 package utils;
 
-import core.DriverSingleton;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.nio.file.Paths;
-import java.time.Duration;
 
 public class FileUtil {
     private static final Logger log = LoggerFactory.getLogger(FileUtil.class);
-    private static final String DOWNLOADS = "downloads";
+    private static final String DOWNLOADS = PathUtil.resolve("downloads");
 
     private FileUtil() {}
 
@@ -29,7 +26,6 @@ public class FileUtil {
 
     public static void waitForDownload(String fileName) {
         log.info("Жду загрузки файла: {}", fileName);
-        new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(DriverSingleton
-                .getConfig().getTimeout())).until(driver -> isFileDownloaded(fileName));
+        WaitUtil.waitFor(driver -> isFileDownloaded(fileName), "загрузка файла " + fileName);
     }
 }

@@ -2,6 +2,7 @@ package pages;
 
 import elements.Attribute;
 import elements.Button;
+import elements.Label;
 import elements.TextField;
 import org.openqa.selenium.By;
 import utils.FileUtil;
@@ -10,7 +11,7 @@ public class UploadAndDownloadPage extends BaseForm {
     private static final By PAGE_LOCATOR = By.xpath("//*[@class='text-center' and text()='Upload and Download']");
     private final Button downloadButton = new Button(By.id("downloadButton"), "download Button");
     private final TextField uploadFileButton = new TextField(By.id("uploadFile"), "uploadFile Button");
-    private final TextField uploadFilePath = new TextField(By.id("uploadedFilePath"), "uploadedFile Path");
+    private final Label uploadFilePath = new Label(By.id("uploadedFilePath"), "uploaded File Path");
 
     public UploadAndDownloadPage() {
         super(PAGE_LOCATOR, "Uploud And Download Page");
@@ -26,7 +27,7 @@ public class UploadAndDownloadPage extends BaseForm {
 
     public boolean isFileUploaded(String fileName) {
         log.info("Проверяю наличие файла на странице");
-        return uploadFilePath.getValue().contains(fileName);
+        return uploadFilePath.getText().contains(fileName);
     }
 
     public String getFileName() {

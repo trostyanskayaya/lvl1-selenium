@@ -6,6 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.FrameUtil;
+import utils.WaitUtil;
 
 import java.time.Duration;
 
@@ -22,20 +23,18 @@ public class FramesPage extends BaseForm {
 
     public String getUpperFrameText() {
         FrameUtil.switchToFrame(upperFrameId);
-        new WebDriverWait(DriverSingleton.getDriver(),
-                Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
-                .until(ExpectedConditions.presenceOfElementLocated(FRAME_CONTENT));
-        String upperText = DriverSingleton.getDriver().findElement(FRAME_CONTENT).getText().trim();
+        WaitUtil.waitFor(ExpectedConditions.presenceOfElementLocated(FRAME_CONTENT), "загрузка текста верхнего фрейма");
+        Label upperFrameLabel = new Label(FRAME_CONTENT, "Upper Frame Text");
+        String upperText = upperFrameLabel.getText().trim();
         FrameUtil.switchToDefaultContent();
         return upperText;
     }
 
     public String getLowerFrameText() {
         FrameUtil.switchToFrame(lowerFrameId);
-        new WebDriverWait(DriverSingleton.getDriver(),
-                Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
-                .until(ExpectedConditions.presenceOfElementLocated(FRAME_CONTENT));
-        String lowerText = DriverSingleton.getDriver().findElement(FRAME_CONTENT).getText().trim();
+        WaitUtil.waitFor(ExpectedConditions.presenceOfElementLocated(FRAME_CONTENT), "загрузка текста нижнего фрейма");
+        Label lowerFrameLabel = new Label(FRAME_CONTENT, "Lower Frame Text");
+        String lowerText = lowerFrameLabel.getText().trim();
         FrameUtil.switchToDefaultContent();
         return lowerText;
     }

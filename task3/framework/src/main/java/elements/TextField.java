@@ -10,8 +10,4 @@ public class TextField extends BaseElement {
         findElement().clear();
         findElement().sendKeys(text);
     }
-
-    public String getValue() {
-        return findElement().getText();
-    }
 }

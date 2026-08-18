@@ -1,0 +1,22 @@
+package utils;
+
+import core.DriverSingleton;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.time.Duration;
+
+public class WaitUtil {
+    private static final Logger log = LoggerFactory.getLogger(WaitUtil.class);
+
+    private WaitUtil() {}
+
+    public static <T> T waitFor(ExpectedCondition<T> condition, String description) {
+        log.info("Ожидаю: '{}'", description);
+        return new WebDriverWait(DriverSingleton.getDriver(),
+                Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
+                .until(condition);
+    }
+}
