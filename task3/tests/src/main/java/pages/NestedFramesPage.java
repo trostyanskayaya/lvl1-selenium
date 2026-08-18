@@ -1,9 +1,7 @@
 package pages;
 
-import core.DriverSingleton;
 import elements.Label;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import utils.FrameUtil;
 import utils.JsUtil;
 

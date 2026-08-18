@@ -1,15 +1,10 @@
 package pages;
 
-import core.DriverSingleton;
 import elements.Attribute;
 import elements.Button;
 import elements.Label;
 import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import utils.JsUtil;
 import utils.WaitUtil;
-
-import java.time.Duration;
 
 public class Menu extends BaseForm {
     private static final String MENU_PREFIX = "//*[contains(@class,'left-pannel')]";

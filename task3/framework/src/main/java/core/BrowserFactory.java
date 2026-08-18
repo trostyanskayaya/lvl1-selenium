@@ -8,10 +8,8 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import utils.FileUtil;
 import utils.PathUtil;
 
-import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 

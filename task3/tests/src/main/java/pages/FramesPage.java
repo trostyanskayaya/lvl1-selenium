@@ -1,14 +1,10 @@
 package pages;
 
-import core.DriverSingleton;
 import elements.Label;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.FrameUtil;
 import utils.WaitUtil;
-
-import java.time.Duration;
 
 public class FramesPage extends BaseForm {
     private static final By PAGE_LOCATOR = By.xpath("//*[@id='framesWrapper']//*[text()='Frames']");

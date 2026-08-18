@@ -1,14 +1,9 @@
 package pages;
 
-import core.DriverSingleton;
-import elements.Attribute;
 import elements.Button;
 import models.TestData;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import utils.TableUtil;
-
-import java.util.List;
 
 public class WebTablesPage extends BaseForm {
     private static final By PAGE_LOCATOR = By.xpath("//*[@class='text-center' and text()='Web Tables']");

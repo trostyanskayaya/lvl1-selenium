@@ -1,7 +1,6 @@
 package tests;
 
 import base.TestBase;
-import models.TestData;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;

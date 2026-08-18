@@ -1,6 +1,5 @@
 package pages;
 
-import elements.BaseElement;
 import elements.Button;
 import org.openqa.selenium.By;
 

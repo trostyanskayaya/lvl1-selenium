@@ -2,14 +2,12 @@ package elements;
 
 import core.DriverSingleton;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import utils.JsReader;
 import utils.JsUtil;
 
 import java.time.Duration;
@@ -48,10 +46,6 @@ public abstract class BaseElement {
         }
     }
 
-    private void scrollToElement(By locator) {
-        JsUtil.scrollToElement(locator);
-    }
-
     public void click() {
         log.info("Нажатие на элемент '{}'", name);
         WebElement element = new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(timeout))
@@ -85,11 +79,4 @@ public abstract class BaseElement {
         return findElement().getAttribute(attribute.getValue());
     }
 
-    public boolean isDisplayed() {
-        try {
-            return findElement().isDisplayed();
-        } catch (TimeoutException e) {
-            return false;
-        }
-    }
 }

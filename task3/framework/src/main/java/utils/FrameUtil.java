@@ -5,11 +5,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.time.Duration;
 import java.util.List;
 
 public class FrameUtil {
@@ -20,11 +18,6 @@ public class FrameUtil {
     public static void switchToDefaultContent() {
         log.info("Возвращаюсь в самый верхний документ");
         DriverSingleton.getDriver().switchTo().defaultContent();
-    }
-
-    public static void switchToParentFrame() {
-        log.info("Возвращаюсь на один уровень фрейма вверх");
-        DriverSingleton.getDriver().switchTo().parentFrame();
     }
 
     public static void switchToFrame(int index) {

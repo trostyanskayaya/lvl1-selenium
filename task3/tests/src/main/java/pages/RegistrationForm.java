@@ -1,19 +1,12 @@
 package pages;
 
-import core.DriverSingleton;
-import elements.Attribute;
 import elements.Button;
 import elements.TextField;
 import models.TestData;
 import org.openqa.selenium.By;
 import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import utils.WaitUtil;
-
-import java.time.Duration;
-import java.util.List;
 
 public class RegistrationForm extends  BaseForm {
     private static final By PAGE_LOCATOR = By.xpath("//*[text()='Registration Form']");

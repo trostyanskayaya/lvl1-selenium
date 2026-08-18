@@ -7,7 +7,6 @@ import pages.MainPage;
 import pages.Menu;
 import pages.UploadAndDownloadPage;
 import utils.FileUtil;
-import utils.JsUtil;
 
 public class FilesTest extends TestBase {
 

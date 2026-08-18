@@ -8,7 +8,6 @@ import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import pages.MainPage;
 import pages.Menu;
-import pages.RegistrationForm;
 import pages.WebTablesPage;
 
 public class WebTablesTest extends TestBase {
