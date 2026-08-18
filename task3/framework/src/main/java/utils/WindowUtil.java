@@ -29,8 +29,8 @@ public class WindowUtil {
 
     public static void switchToNewTab(String currentHandle, int countBeforeClick) {
         log.info("Переключаюсь на новую вкладку");
-        WaitUtil.waitFor(ExpectedConditions.numberOfWindowsToBe(countBeforeClick + 1),
-                "появление новой вкладки");
+        WaitUtil.waitForWithTimeout(ExpectedConditions.numberOfWindowsToBe(countBeforeClick + 1),
+                "появление новой вкладки", DriverSingleton.getConfig().getPageLoadTimeout());
         Set<String> handles = getHandles();
         handles.remove(currentHandle);
         DriverSingleton.getDriver().switchTo().window(handles.iterator().next());

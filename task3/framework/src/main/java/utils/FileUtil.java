@@ -1,5 +1,6 @@
 package utils;
 
+import core.DriverSingleton;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,6 +27,7 @@ public class FileUtil {
 
     public static void waitForDownload(String fileName) {
         log.info("Жду загрузки файла: {}", fileName);
-        WaitUtil.waitFor(driver -> isFileDownloaded(fileName), "загрузка файла " + fileName);
+        WaitUtil.waitForWithTimeout(driver -> isFileDownloaded(fileName),
+                "загрузки файла " + fileName, DriverSingleton.getConfig().getDownloadTimeout());
     }
 }

@@ -46,10 +46,10 @@ public class JsUtil {
     }
 
     public static void waitForPageReady() {
-        new WebDriverWait(DriverSingleton.getDriver(),
-                Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
-                .until(webDriver -> (Boolean) ((JavascriptExecutor) webDriver)
-                        .executeScript(JsReader.read("wait_for_page_ready.js")));
+        WaitUtil.waitForWithTimeout(driver -> ((JavascriptExecutor) driver)
+                        .executeScript(JsReader.read("wait_for_page_ready.js")),
+                "загрузка страницы",
+                DriverSingleton.getConfig().getPageLoadTimeout());
     }
 
     public static String getElementText(WebElement element) {

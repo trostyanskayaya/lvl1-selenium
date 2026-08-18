@@ -53,12 +53,12 @@ public class FrameUtil {
 
     public static void switchToFrame(By locator) {
         log.info("Переключаюсь на фрейм по локатору: {}", locator);
-        WaitUtil.waitFor(ExpectedConditions.frameToBeAvailableAndSwitchToIt(locator),
-                "появления и переключения на фрейм " + locator);
-        WaitUtil.waitFor(driver -> {
+        WaitUtil.waitForWithTimeout(ExpectedConditions.frameToBeAvailableAndSwitchToIt(locator),
+                "появления и переключения на фрейм " + locator, DriverSingleton.getConfig().getPageLoadTimeout());
+        WaitUtil.waitForWithTimeout(driver -> {
             String text = (String) ((JavascriptExecutor) driver)
                     .executeScript(JsReader.read("get_body_text.js"));
             return text != null && !text.isEmpty();
-        }, "загрузка текста фрейма");
+        }, "загрузки контента фрейма", DriverSingleton.getConfig().getPageLoadTimeout());
     }
 }

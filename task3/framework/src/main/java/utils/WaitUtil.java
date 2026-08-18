@@ -19,4 +19,10 @@ public class WaitUtil {
                 Duration.ofSeconds(DriverSingleton.getConfig().getTimeout()))
                 .until(condition);
     }
+
+    public static <T> T waitForWithTimeout(ExpectedCondition<T> condition, String description, int timeoutSeconds) {
+        log.info("Ожидаю: '{}' (таймаут {} сек)", description, timeoutSeconds);
+        return new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(timeoutSeconds))
+                .until(condition);
+    }
 }
