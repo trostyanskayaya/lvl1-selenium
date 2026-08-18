@@ -11,9 +11,15 @@ public class MainPage extends BaseForm {
     private final Button elementsBtn = new Button(By.xpath(
             "//a[@href='/elements']"),
             "Elements");
+    private final Button widgetsBtn = new Button(
+            By.xpath("//a[@href='/widgets']"), "Widgets");
 
     public MainPage() {
         super(PAGE_LOCATOR, "Main Page");
+    }
+
+    public void clickWidgets() {
+        widgetsBtn.click();
     }
 
     public void clickAlertFrameWindow() {

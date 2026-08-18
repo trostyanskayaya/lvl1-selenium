@@ -8,6 +8,8 @@ public enum Attribute {
     PLACEHOLDER("placeholder"),
     DISABLED("disabled"),
     ID("id"),
+    MIN("min"),
+    MAX("max"),
     DOWNLOAD("download");
 
     private final String attributeName;

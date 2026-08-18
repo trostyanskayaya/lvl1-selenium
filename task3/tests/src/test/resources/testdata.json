@@ -32,5 +32,9 @@
   "testCase4": {
     "samplePageUrl": "/sample",
     "homePageUrl": "demoqa.com"
+  },
+  "testCase5": {
+    "age": 21,
+    "marginError": 2
   }
 }

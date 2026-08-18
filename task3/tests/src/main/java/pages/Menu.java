@@ -29,6 +29,9 @@ public class Menu extends BaseForm {
             By.xpath(MENU_PREFIX + "//a[@href='/links']"), "Links");
     private final Button uploadAndDownloadItem = new Button(
             By.xpath(MENU_PREFIX + "//a[@href='/upload-download']"), "Upload And Download Item");
+    private final Button sliderItem = new Button(
+            By.xpath(MENU_PREFIX + "//a[@href='/slider']"), "Slider");
+
 
     public Menu() {
         super(PAGE_LOCATOR, "Menu");
@@ -36,6 +39,10 @@ public class Menu extends BaseForm {
 
     public void clickElements() {
         elementsItem.click();
+    }
+
+    public void clickSlider() {
+        sliderItem.click();
     }
 
     public void clickLinks() {
