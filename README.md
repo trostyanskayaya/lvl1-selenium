@@ -21,8 +21,8 @@
 - `elements` - BaseElement, Button, Label, TextField, Attribute
 - `pages` - BaseForm
 - `models` - Config
-- `utils` - AlertUtil, FileUtil, FrameUtil, JsUtil, JsonReader, JsReader, RandomUtil, StringsUtil, TableUtil, WindowUtil
-- `resources/js` - JS-скрипты: click, get_element_text, scroll_into_view, scroll_to_end, wait_for_page_ready
+- `utils` - AlertUtil, FileUtil, FrameUtil, JsUtil, JsonReader, JsReader, RandomUtil, TableUtil, WindowUtil, PathUtil, WaitUtil
+- `resources/js` - JS-скрипты: click, get_body_text, scroll_into_view, wait_for_page_ready
 
 **tests** - тесты и Page Object классы для demoqa:
 - `pages` - AlertsPage, BrowserWindowsPage, FramesPage, LinksPage, MainPage, Menu, NestedFramesPage, RegistrationForm, SamplePage, UploadAndDownloadPage, WebTablesPage
@@ -64,29 +64,47 @@ mvn clean install -DskipTests
 
 **3. Запустить все тесты в Chrome (по умолчанию):**
 ```bash
-mvn test -pl demoqa
+mvn test -pl tests 
 ```
 
 **4. Запустить тесты в Firefox:**
 ```bash
-mvn test -pl demoqa -Dbrowser=firefox
+mvn test -pl tests -Dbrowser=firefox
 ```
 
-**5. Запустить конкретный тест (например первый):**
+**5. Запустить конкретный тест (например AlertsTest):**
 ```bash
-mvn test -pl demoqa -Dtest=TestCase1
+mvn test -pl tests -Dtest=AlertsTest
 ```
 
 ## Конфигурация
 
-Файл `framework/src/main/resources/config.json`:
+Файл `tests/src/main/resources/config.json`:
 
 ```json
 {
-  "browser": "chrome",
   "baseUrl": "https://demoqa.com/",
-  "timeout": 10,
-  "language": "en"
+  "browser": "chrome",
+  "timeout": 3,
+  "downloadTimeout": 30,
+  "pageLoadTimeout": 15,
+  "language": "en",
+  "chromeArguments": [
+    "--disable-search-engine-choice-screen",
+    "--accept-lang=en"
+  ],
+  "firefoxArguments": [
+    "-private"
+  ],
+  "firefoxPreferences": {
+    "intl.accept_languages": "en",
+    "browser.download.folderList": "2",
+    "browser.download.dir": "downloads",
+    "browser.helperApps.neverAsk.saveToDisk": "application/octet-stream,image/jpeg"
+  },
+  "chromePreferences": {
+    "download.default_directory": "downloads"
+  }
 }
 ```
 
@@ -105,6 +123,6 @@ Test case 7. Files. Uploading and downloading
 
 ## Результаты запуска
 
-- **Логи:** `demoqa/logs/`
-- **Скриншоты при падении:** `demoqa/screenshots/`
-- **Скачанные файлы:** `demoqa/downloads/`
+- **Логи:** `tests/logs/`
+- **Скриншоты при падении:** `tests/screenshots/`
+- **Скачанные файлы:** `tests/downloads/`
