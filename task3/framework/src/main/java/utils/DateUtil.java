@@ -19,14 +19,6 @@ public class DateUtil {
         return LocalDate.now();
     }
 
-    public static String format(LocalDate date) {
-        return date.format(DATE_FORMATTER);
-    }
-
-    public static String format(LocalDateTime date) {
-        return date.format(DATE_TIME_FORMATTER);
-    }
-
     public static LocalDate leapDay() {
         LocalDate today = getDateNow();
         int year = today.getYear();

@@ -34,10 +34,6 @@ public class DatePickerPage extends BaseForm {
         selectDate.click();
     }
 
-    public void clickDateTime() {
-        dateAndTime.click();
-    }
-
     public void setLeapDay() {
         log.info("Устанавливаю ближайшее 29 февраля");
         LocalDate leapDay = DateUtil.leapDay();

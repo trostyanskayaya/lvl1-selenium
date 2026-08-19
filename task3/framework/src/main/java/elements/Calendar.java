@@ -1,15 +1,9 @@
 package elements;
 
 import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
-import utils.WaitUtil;
 
 public class Calendar extends BaseElement {
-    private final Button previousMonth = new Button(By.xpath(
-            "//button[@aria-label='Previous Month']"), "Previous Month");
-    private final Button nextMonth = new Button(By.xpath(
-            "//button[@aria-label='Next Month']"), "Next Month");
     private final Button monthDropDown = new Button(By.cssSelector(".react-datepicker__month-select"),
             "month drop-down");
     private final Button yearDropDown = new Button(By.cssSelector(".react-datepicker__year-select"),

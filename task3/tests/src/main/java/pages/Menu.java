@@ -45,7 +45,7 @@ public class Menu extends BaseForm {
     }
 
     public void clickDatePicker() {
-        datePickerItem.click();
+        datePickerItem.clickWithJS();
     }
 
     public void clickSlider() {
