@@ -86,6 +86,7 @@ mvn test -pl tests -Dtest=AlertsTest
   "baseUrl": "https://demoqa.com/",
   "browser": "chrome",
   "timeout": 3,
+  "pollingMs": 10,
   "downloadTimeout": 30,
   "pageLoadTimeout": 15,
   "language": "en",
