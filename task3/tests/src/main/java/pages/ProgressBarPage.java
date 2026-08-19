@@ -2,7 +2,6 @@ package pages;
 
 import core.DriverSingleton;
 import elements.Button;
-import elements.Label;
 import elements.ProgressBar;
 import org.openqa.selenium.By;
 import utils.WaitUtil;
