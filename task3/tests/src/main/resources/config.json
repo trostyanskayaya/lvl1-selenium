@@ -1,7 +1,8 @@
 {
   "baseUrl": "https://demoqa.com/",
-  "browser": "chrome",
+  "browser": "firefox",
   "timeout": 3,
+  "pollingMs": 50,
   "downloadTimeout": 30,
   "pageLoadTimeout": 15,
   "language": "en",

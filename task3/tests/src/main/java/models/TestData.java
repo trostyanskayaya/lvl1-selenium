@@ -7,11 +7,13 @@ public class TestData {
     private TestCase2Data testCase2;
     private TestCase3Data testCase3;
     private TestCase4Data testCase4;
+    private TestCase5Data testCase5;
 
     public void setTestCase1(TestCase1Data testCase1) { this.testCase1 = testCase1; }
     public void setTestCase2(TestCase2Data testCase2) { this.testCase2 = testCase2; }
     public void setTestCase3(TestCase3Data testCase3) { this.testCase3 = testCase3; }
     public void setTestCase4(TestCase4Data testCase4) { this.testCase4 = testCase4; }
+    public void setTestCase5(TestCase5Data testCase5) { this.testCase5 = testCase5; }
 
     public TestCase1Data getTestCase1() {
         return testCase1;
@@ -27,6 +29,10 @@ public class TestData {
 
     public TestCase4Data getTestCase4() {
         return testCase4;
+    }
+
+    public TestCase5Data getTestCase5() {
+        return testCase5;
     }
 
     public static class TestCase1Data {
@@ -95,7 +101,26 @@ public class TestData {
         public void setSamplePageUrl(String samplePageUrl) { this.samplePageUrl = samplePageUrl; }
         public String getHomePageUrl() { return homePageUrl; }
         public void setHomePageUrl(String homePageUrl) { this.homePageUrl = homePageUrl; }
+    }
 
+    public static class TestCase5Data {
+        private int age;
+        private int marginError;
 
+        public int getAge() {
+            return age;
+        }
+
+        public int getMarginError() {
+            return marginError;
+        }
+
+        public void setAge(int age) {
+            this.age = age;
+        }
+
+        public void setMarginError(int marginError) {
+            this.marginError = marginError;
+        }
     }
 }

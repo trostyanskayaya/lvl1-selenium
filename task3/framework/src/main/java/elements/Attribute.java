@@ -10,6 +10,7 @@ public enum Attribute {
     ID("id"),
     MIN("min"),
     MAX("max"),
+    ARIA_VALUE_NOW("aria-valuenow"),
     DOWNLOAD("download");
 
     private final String attributeName;

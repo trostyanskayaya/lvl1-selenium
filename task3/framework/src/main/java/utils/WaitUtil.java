@@ -2,6 +2,7 @@ package utils;
 
 import core.DriverSingleton;
 import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,6 +24,14 @@ public class WaitUtil {
     public static <T> T waitForWithTimeout(ExpectedCondition<T> condition, String description, int timeoutSeconds) {
         log.info("Ожидаю: '{}' (таймаут {} сек)", description, timeoutSeconds);
         return new WebDriverWait(DriverSingleton.getDriver(), Duration.ofSeconds(timeoutSeconds))
+                .until(condition);
+    }
+
+    public static <T> T waitForWithPolling(ExpectedCondition<T> condition, String description, int timeoutSeconds, long pollingMs) {
+        log.info("Ожидаю: '{}' (таймаут {} сек, интервал {} мс)", description, timeoutSeconds, pollingMs);
+        return new FluentWait<>(DriverSingleton.getDriver())
+                .withTimeout(Duration.ofSeconds(timeoutSeconds))
+                .pollingEvery(Duration.ofMillis(pollingMs))
                 .until(condition);
     }
 }

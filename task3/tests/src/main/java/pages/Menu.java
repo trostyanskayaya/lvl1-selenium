@@ -31,6 +31,8 @@ public class Menu extends BaseForm {
             By.xpath(MENU_PREFIX + "//a[@href='/upload-download']"), "Upload And Download Item");
     private final Button sliderItem = new Button(
             By.xpath(MENU_PREFIX + "//a[@href='/slider']"), "Slider");
+    private final Button progressBarItem = new Button(
+            By.xpath(MENU_PREFIX + "//a[@href='/progress-bar']"), "Progress Bar");
 
 
     public Menu() {
@@ -42,11 +44,15 @@ public class Menu extends BaseForm {
     }
 
     public void clickSlider() {
-        sliderItem.click();
+        sliderItem.clickWithJS();
     }
 
     public void clickLinks() {
         linksItem.clickWithJS();
+    }
+
+    public void clickProgressBar() {
+        progressBarItem.clickWithJS();
     }
 
     public boolean isElementsOpen() {

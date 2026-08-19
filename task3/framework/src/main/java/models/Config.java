@@ -7,6 +7,7 @@ public class Config {
     private String baseUrl;
     private String browser;
     private int timeout;
+    private int pollingMs;
     private int downloadTimeout;
     private int pageLoadTimeout;
     private String language;
@@ -15,6 +16,10 @@ public class Config {
     private List<String> firefoxArguments;
     private Map<String, String> firefoxPreferences;
     private Map<String, String> chromePreferences;
+
+    public int getPollingMs() {
+        return pollingMs;
+    }
 
     public Map<String, String> getFirefoxPreferences() {
         return firefoxPreferences;

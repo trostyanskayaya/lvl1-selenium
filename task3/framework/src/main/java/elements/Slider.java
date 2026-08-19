@@ -11,8 +11,8 @@ public class Slider extends BaseElement {
     }
 
     public void setValue(int value, int currentValue) {
+        log.info("Двигаю слайдер с {} до {}", currentValue, value);
         WebElement element = findElement();
-        element.click();
         Keys key = value > currentValue ? Keys.ARROW_RIGHT : Keys.ARROW_LEFT;
         int steps = Math.abs(value - currentValue);
         for (int i = 0; i < steps; i++) {
@@ -21,14 +21,20 @@ public class Slider extends BaseElement {
     }
 
     public int getCurrentValue() {
-        return Integer.parseInt(getAttribute(Attribute.VALUE));
+        int currentValue =  Integer.parseInt(getAttribute(Attribute.VALUE));
+        log.info("Текущее значение слайдера '{}'", currentValue);
+        return currentValue;
     }
 
     public int getMin() {
-        return Integer.parseInt(getAttribute(Attribute.MIN));
+        int minValue = Integer.parseInt(getAttribute(Attribute.MIN));
+        log.info("минимальное значение слайдера '{}'", minValue);
+        return minValue;
     }
 
     public int getMax() {
-        return Integer.parseInt(getAttribute(Attribute.MAX));
+        int maxValue = Integer.parseInt(getAttribute(Attribute.MAX));
+        log.info("максимальное значение слайдера '{}'", maxValue);
+        return maxValue;
     }
 }

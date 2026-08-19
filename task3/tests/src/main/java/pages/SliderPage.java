@@ -15,12 +15,14 @@ public class SliderPage extends BaseForm {
     }
 
     public int randomValue() {
+        log.info("Получаю установленное сгенерированное значение");
         int randomValue = RandomUtil.randomInt(slider.getMin(), slider.getMax());
         slider.setValue(randomValue, slider.getCurrentValue());
         return randomValue;
     }
 
     public int getCurrentValue() {
+        log.info("Получаю текущее значение");
         return Integer.parseInt(sliderValue.getAttributeWithoutClick(Attribute.VALUE));
     }
 }
