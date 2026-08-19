@@ -7,7 +7,6 @@ import pages.MainPage;
 import pages.Menu;
 import pages.ProgressBarPage;
 import pages.SliderPage;
-import utils.RandomUtil;
 
 public class SliderProgressBarTest extends TestBase {
     @Test
@@ -18,7 +17,6 @@ public class SliderProgressBarTest extends TestBase {
 
         log.info("2. Нажимаю кнопку Widgets");
         mainPage.clickWidgets();
-
         Menu menu = new Menu();
         Assert.assertTrue(menu.isPageLoaded(), menu.getName() + " форма не загрузилась");
 

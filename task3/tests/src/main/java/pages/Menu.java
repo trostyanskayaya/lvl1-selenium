@@ -33,7 +33,8 @@ public class Menu extends BaseForm {
             By.xpath(MENU_PREFIX + "//a[@href='/slider']"), "Slider");
     private final Button progressBarItem = new Button(
             By.xpath(MENU_PREFIX + "//a[@href='/progress-bar']"), "Progress Bar");
-
+    private final Button datePickerItem = new Button(
+            By.xpath(MENU_PREFIX + "//a[@href='/date-picker']"), "Date Picker");
 
     public Menu() {
         super(PAGE_LOCATOR, "Menu");
@@ -41,6 +42,10 @@ public class Menu extends BaseForm {
 
     public void clickElements() {
         elementsItem.click();
+    }
+
+    public void clickDatePicker() {
+        datePickerItem.click();
     }
 
     public void clickSlider() {
