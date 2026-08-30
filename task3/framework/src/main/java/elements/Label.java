@@ -10,6 +10,6 @@ public class Label extends BaseElement{
 
     public String getText() {
         log.info("Получаю текст лейбла '{}'", name);
-        return findElement().getText();
+        return findVisibleElement().getText();
     }
 }

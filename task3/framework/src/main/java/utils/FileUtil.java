@@ -15,10 +15,10 @@ public class FileUtil {
 
     public static boolean isFileDownloaded(String fileName) {
         File file = Paths.get(DOWNLOADS, fileName).toFile();
-        File tempFile = new File(Paths.get(DOWNLOADS).toFile(),
-                fileName.substring(0, fileName.lastIndexOf('.')) + ".tmp");
+        File chromeTempFile = new File(Paths.get(DOWNLOADS).toFile(), fileName + ".crdownload");
+        File firefoxTempFile = new File(Paths.get(DOWNLOADS).toFile(), fileName + ".part");
         log.info("Проверяю наличие файла: {}", file.getAbsolutePath());
-        return file.exists() && file.length() > 0 && !tempFile.exists();
+        return file.exists() && file.length() > 0 && !chromeTempFile.exists() && !firefoxTempFile.exists();
     }
 
     public static String getDownloadFilePath(String fileName) {

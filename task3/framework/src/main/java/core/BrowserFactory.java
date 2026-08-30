@@ -12,9 +12,12 @@ import utils.PathUtil;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 public class BrowserFactory {
     private static final Logger log = LoggerFactory.getLogger(BrowserFactory.class);
+    private static final Set<String> PATH_KEYS = Set.of("download.default_directory",
+            "browser.download.dir");
 
     private BrowserFactory() {}
 
@@ -57,7 +60,7 @@ public class BrowserFactory {
             try {
                 result.put(key, Integer.parseInt(value));
             } catch (NumberFormatException e) {
-                if (key.contains("dir")) {
+                if (PATH_KEYS.contains(key)) {
                     result.put(key, PathUtil.resolve(value));
                 } else {
                     result.put(key, value);

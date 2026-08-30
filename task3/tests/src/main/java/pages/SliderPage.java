@@ -7,8 +7,7 @@ import utils.RandomUtil;
 public class SliderPage extends BaseForm {
     private static final By PAGE_LOCATOR = By.id("sliderContainer");
     private final Label sliderValue = new Label(By.id("sliderValue"), "slider Value");
-    private final Slider slider = new Slider(By.id("slider"), "slider") {
-    };
+    private final Slider slider = new Slider(By.id("slider"), "slider");
 
     public SliderPage() {
         super(PAGE_LOCATOR, "Slider Page");

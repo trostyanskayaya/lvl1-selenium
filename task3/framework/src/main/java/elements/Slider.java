@@ -12,7 +12,7 @@ public class Slider extends BaseElement {
 
     public void setValue(int value, int currentValue) {
         log.info("Двигаю слайдер с {} до {}", currentValue, value);
-        WebElement element = findElement();
+        WebElement element = findVisibleElement();
         Keys key = value > currentValue ? Keys.ARROW_RIGHT : Keys.ARROW_LEFT;
         int steps = Math.abs(value - currentValue);
         for (int i = 0; i < steps; i++) {

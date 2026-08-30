@@ -30,8 +30,8 @@ public class RegistrationForm extends  BaseForm {
         firstName.input(user.getFirstName());
         lastName.input(user.getLastName());
         email.input(user.getEmail());
-        age.input(user.getAge());
-        salary.input(user.getSalary());
+        age.input(String.valueOf(user.getAge()));
+        salary.input(String.valueOf(user.getSalary()));
         department.input(user.getDepartment());
     }
 

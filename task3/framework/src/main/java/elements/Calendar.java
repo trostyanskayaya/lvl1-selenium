@@ -4,9 +4,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.Select;
 
 public class Calendar extends BaseElement {
-    private final Button monthDropDown = new Button(By.cssSelector(".react-datepicker__month-select"),
+    private final DropDown monthDropDown = new DropDown(By.cssSelector(".react-datepicker__month-select"),
             "month drop-down");
-    private final Button yearDropDown = new Button(By.cssSelector(".react-datepicker__year-select"),
+    private final DropDown yearDropDown = new DropDown(By.cssSelector(".react-datepicker__year-select"),
             "year drop-down");
 
     public Calendar(By locator, String name) {
@@ -15,12 +15,12 @@ public class Calendar extends BaseElement {
 
     public void selectMonth(int month) {
         log.info("Выбираю месяц '{}'", month);
-        new Select(monthDropDown.findElement()).selectByIndex(month - 1);
+        monthDropDown.selectByIndex(month-1);
     }
 
     public void selectYear(int year) {
         log.info("Выбираю год '{}'", year);
-        new Select(yearDropDown.findElement()).selectByValue(String.valueOf(year));
+        yearDropDown.selectByValue(String.valueOf(year));
     }
 
     public void selectDay(int day) {

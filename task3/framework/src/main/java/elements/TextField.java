@@ -7,7 +7,7 @@ public class TextField extends BaseElement {
 
     public void input(String text) {
         log.info("Ввожу '{}' в поле '{}'", text, name);
-        findElement().clear();
-        findElement().sendKeys(text);
+        findVisibleElement().clear();
+        findVisibleElement().sendKeys(text);
     }
 }

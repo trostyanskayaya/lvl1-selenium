@@ -1,6 +1,7 @@
 package utils;
 
 import core.DriverSingleton;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -8,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
+import java.util.NoSuchElementException;
 
 public class WaitUtil {
     private static final Logger log = LoggerFactory.getLogger(WaitUtil.class);
@@ -32,6 +34,8 @@ public class WaitUtil {
         return new FluentWait<>(DriverSingleton.getDriver())
                 .withTimeout(Duration.ofSeconds(timeoutSeconds))
                 .pollingEvery(Duration.ofMillis(pollingMs))
+                .ignoring(StaleElementReferenceException.class)
+                .ignoring(NoSuchElementException.class)
                 .until(condition);
     }
 }

@@ -9,7 +9,7 @@ public class ProgressBar extends BaseElement {
     }
 
     public int getValueNow() {
-        String text = findElement().getText();
+        String text = findVisibleElement().getText();
         int valueNow = StringUtil.getInt(text);
         log.info("Текущее значение прогрессбара '{}'", valueNow);
         return valueNow;
